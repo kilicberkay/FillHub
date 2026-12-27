@@ -7,7 +7,7 @@ Preencha formulários web com dados fictícios realistas e consistentes em 15 id
 
 ## Description
 
-O FillHub preenche formulários web com dados fictícios realistas e consistentes. Desenvolvedores e testadores podem testar fluxos de cadastro, compra e entrada de dados sem digitar valores de teste à mão e sem usar dados de pessoas reais.
+O FillHub preenche formulários web com dados fictícios realistas e consistentes. Desenvolvedores e testadores podem testar fluxos de cadastro, compra e entrada de dados sem digitar valores de teste à mão e sem usar dados de pessoas reais. Use-o como preenchedor de formulários e gerador de dados fictícios para QA, demonstrações e desenvolvimento local.
 
 Destaques
 
@@ -17,6 +17,7 @@ Destaques
 - Modo PII Safe (ativado por padrão). Identificadores pessoais usam valores de teste evidentes: endereços de e-mail example.com, números de telefone fictícios e números de identidade de teste que não se destinam a uso real.
 - Perfis de identidade. Use uma nova pessoa aleatória a cada preenchimento ou mantenha uma pessoa fixa. Um perfil pode fixar nome, sobrenome, e-mail, telefone e senha, para que a mesma conta de teste seja usada em todos os preenchimentos.
 - Regras personalizadas. Associe um seletor CSS a um tipo de dado quando a detecção integrada não reconhecer um campo. As regras são editadas na página de configurações.
+- Campos de pagamento e pessoais. Número do cartão, validade, CVV, código de uso único, gênero, idade e data de nascimento são reconhecidos. Os campos de cartão recebem sempre o cartão de teste público 4242 4242 4242 4242. As pessoas geradas têm de 18 a 70 anos, e a data final nunca é anterior à data inicial.
 - As caixas de consentimento (termos de uso, política de privacidade e consentimento KVKK previsto na lei turca de proteção de dados) são marcadas. As caixas de marketing permanecem desmarcadas.
 - Campos de texto recebem frases de exemplo no idioma do país, encurtadas até o tamanho máximo do campo.
 - Campos de arquivo recebem um pequeno arquivo gerado que corresponde ao tipo de arquivo aceito.

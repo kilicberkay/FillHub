@@ -7,7 +7,7 @@ Füllt Webformulare mit realistischen, konsistenten Testdaten in 15 Sprachen. Da
 
 ## Description
 
-FillHub füllt Webformulare mit realistischen, konsistenten Testdaten. Entwickler und Tester können Registrierungs-, Bestell- und Dateneingabeprozesse prüfen, ohne Testwerte von Hand einzugeben und ohne echte Personendaten zu verwenden.
+FillHub füllt Webformulare mit realistischen, konsistenten Testdaten. Entwickler und Tester können Registrierungs-, Bestell- und Dateneingabeprozesse prüfen, ohne Testwerte von Hand einzugeben und ohne echte Personendaten zu verwenden. Geeignet als Formularausfüller und Testdatengenerator für QA, Demos und lokale Entwicklung.
 
 Funktionen im Überblick
 
@@ -17,6 +17,7 @@ Funktionen im Überblick
 - Modus „PII Safe“ (standardmäßig aktiv). Für personenbezogene Kennungen werden eindeutig erkennbare Testwerte verwendet: E-Mail-Adressen unter example.com, Platzhalter-Telefonnummern und Test-Identifikationsnummern, die nicht für den echten Einsatz bestimmt sind.
 - Identitätsprofile. Verwenden Sie bei jeder Füllung eine neue zufällige Person oder eine feste Person. Ein Profil kann Vorname, Nachname, E-Mail-Adresse, Telefonnummer und Passwort festlegen. So lässt sich bei jeder Füllung dasselbe Testkonto verwenden.
 - Benutzerdefinierte Regeln. Ordnen Sie einem CSS-Selektor einen Datentyp zu, wenn die integrierte Erkennung ein Feld nicht erkennt. Regeln werden auf der Einstellungsseite bearbeitet.
+- Zahlungs- und Personenfelder. Kartennummer, Ablaufdatum, CVV, Einmalcode, Geschlecht, Alter und Geburtsdatum werden erkannt. Kartenfelder erhalten immer die öffentliche Testkarte 4242 4242 4242 4242. Erzeugte Personen sind 18 bis 70 Jahre alt, und ein Enddatum liegt nie vor dem Startdatum.
 - Einwilligungs-Kontrollkästchen (Nutzungsbedingungen, Datenschutzerklärung und KVKK-Einwilligung nach türkischem Datenschutzrecht) werden angekreuzt. Marketing-Kontrollkästchen bleiben leer.
 - Textfelder erhalten Beispielsätze in der Sprache des Landes, gekürzt auf die maximale Feldlänge.
 - Dateifelder erhalten eine kleine generierte Datei, die dem zulässigen Dateityp entspricht.

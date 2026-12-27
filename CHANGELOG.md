@@ -5,6 +5,8 @@ All notable changes to FillHub are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-27
+
 ### Added
 - **Fill iframes from other sites** (off by default) fills iframes from another site and sandboxed iframes, such as embedded
   payment forms. Chrome asks for the access when you turn it on; turning it off removes it.
@@ -28,6 +30,10 @@ All notable changes to FillHub are documented here. The format follows
 - Labels such as "Hotel name", "Email subject", "Mobile app name" and "Vergi dairesi" were read as the wrong type.
 - Number fields with `max` and `step` could receive a value that is not a valid step.
 - "Turks and Caicos Islands" was misspelled.
+- ID number labels in Russian, Indonesian, Vietnamese, French, Hindi, Bengali and Urdu, and some Bengali name labels, were not
+  recognized and received unrelated text.
+- Urdu last name fields received the first name.
+- CSS selectors in the rule list were shown in the wrong order in Arabic and Urdu.
 
 ### Changed
 - The notice is announced by screen readers, and stays longer while it offers Undo. Settings dialogs keep keyboard focus.

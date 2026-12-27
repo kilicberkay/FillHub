@@ -484,6 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
             desc.className = 'min-w-0 truncate text-[13px] text-zinc-700 dark:text-zinc-300';
             const code = document.createElement('code');
             code.className = 'font-mono text-[12px] font-semibold text-brand-700 dark:text-brand-300';
+            code.dir = 'ltr'; // sağdan sola dillerde seçicinin # ve . işaretleri yer değiştirmesin
             code.textContent = rule.selector;
             desc.append(code, ` → ${dataTypeLabel(rule.type)}`);
 

@@ -15,7 +15,8 @@ Fill web forms with realistic, consistent fake data in 15 languages. Privacy-saf
 
 FillHub fills web forms with realistic, consistent fake test data. Developers and testers can check
 sign-up, checkout, and data-entry flows without typing test values by hand and without using real
-people's details.
+people's details. Use it as a form filler and fake data generator for QA, demos, and local
+development.
 
 Highlights
 
@@ -34,6 +35,9 @@ Highlights
   every fill.
 - Custom rules. Map a CSS selector to a data type when the built-in detection does not recognise a
   field. Rules are edited on the settings page.
+- Payment and personal fields. Card number, expiry date, CVV, one-time code, gender, age, and date
+  of birth are recognised. Card fields always receive the public test card 4242 4242 4242 4242.
+  Generated people are 18 to 70 years old, and an end date is never before its start date.
 - Consent checkboxes (terms of use, privacy policy, and KVKK consent under Turkish data protection
   law) are checked. Marketing checkboxes stay unchecked.
 - Text fields receive sample sentences in the country's language, shortened to the field's maximum

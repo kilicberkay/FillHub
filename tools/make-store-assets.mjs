@@ -6,8 +6,12 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { startEnv, setStorage, openForm, send, closeForm, ROOT } from '../tests/e2e/harness.mjs';
 import { PageSession, wait } from './lib/browser.mjs';
+import { HIDE_SCROLLBARS } from './lib/capture.mjs';
+
+const FakeDataGenerator = createRequire(import.meta.url)('../extension/scripts/generator.js');
 
 const OUT = join(ROOT, 'store', 'assets');
 const SHOTS = join(OUT, 'screenshots');
@@ -93,6 +97,40 @@ function tilesFor(locale) {
     ];
 }
 
+// Dil formları stilsizdir: görüntüde hepsi İngilizce formun stilini, bir kartı ve dilin tanıtım cümlesini alır
+const FORM_CSS = readFileSync(join(ROOT, 'tests', 'e2e', 'fixtures', 'form-en.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1]
+    + 'form{align-items:center}label:has(input){grid-column:1/-1;flex-direction:row;align-items:center;gap:8px}h1{margin-bottom:24px}';
+
+const styleForm = (title) => `(() => {
+    const style = document.createElement('style');
+    style.textContent = ${JSON.stringify(FORM_CSS)};
+    document.head.appendChild(style);
+    const form = document.getElementById('kayit');
+    const main = document.createElement('main');
+    const h1 = document.createElement('h1');
+    h1.textContent = ${JSON.stringify(title)};
+    document.body.replaceChildren(main);
+    main.append(h1, form);
+})()`;
+
+// Ayar sayfası dolu görünsün: bir sabit kişi (dilin ülkesinden), sabit değerli bir profil ve birkaç kural
+function demoState(locale) {
+    const identity = FakeDataGenerator.createIdentity(LOCALE_OF[locale]);
+    return {
+        profiles: [
+            { id: 'default', name: 'Standard Persona', mode: 'random' },
+            { id: 'qa', name: 'QA', mode: 'fixed', identity },
+            { id: 'staging', name: 'Staging', mode: 'random', values: { email: 'qa@example.com' } },
+        ],
+        activeProfileId: 'qa',
+        customRules: [
+            { selector: '#first-name', type: 'firstName' },
+            { selector: '.billing [name=mail]', type: 'email' },
+            { selector: '#contact-phone', type: 'phone' },
+        ],
+    };
+}
+
 async function captureScreenshots(env, locale, dir) {
     mkdirSync(dir, { recursive: true });
     const uiLang = UI_CODE[locale] || locale;
@@ -102,6 +140,8 @@ async function captureScreenshots(env, locale, dir) {
             await setStorage(env, { preferredLocale: LOCALE_OF[locale], piiSafe: true, uiLang, onboardingComplete: true });
             const form = await openForm(env, locale === 'tr' ? { lang: 'tr' } : locale === 'en' ? { lang: 'en' } : { fixture: FORM_CODE[locale] });
             try {
+                await form.page.eval(styleForm(TEXT[locale].tagline));
+                await form.page.eval(HIDE_SCROLLBARS);
                 await send(env, form.tabId, { action: 'fill' });
                 await wait(400);
                 done.push(await form.page.screenshot(join(dir, shot.file)));
@@ -110,10 +150,11 @@ async function captureScreenshots(env, locale, dir) {
             }
             continue;
         }
-        await setStorage(env, { uiLang, theme: shot.theme, onboardingComplete: true, preferredLocale: LOCALE_OF[locale] });
+        await setStorage(env, { uiLang, theme: shot.theme, onboardingComplete: true, preferredLocale: LOCALE_OF[locale], ...demoState(locale) });
         const page = await PageSession.open(env.cdp, `chrome-extension://${env.extId}/options/options.html`);
         try {
             await page.waitFor('!!document.getElementById("nav-general")', 10000);
+            await page.eval(HIDE_SCROLLBARS);
             await page.eval(`document.getElementById("${shot.nav}").click()`);
             await wait(900);
             done.push(await page.screenshot(join(dir, shot.file)));

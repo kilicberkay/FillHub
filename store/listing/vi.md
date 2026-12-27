@@ -7,7 +7,7 @@
 
 ## Description
 
-FillHub điền biểu mẫu web bằng dữ liệu giả thực tế và nhất quán. Nhà phát triển và người kiểm thử có thể kiểm tra các luồng đăng ký, thanh toán và nhập liệu mà không cần gõ giá trị thử nghiệm bằng tay và không cần dùng thông tin của người thật.
+FillHub điền biểu mẫu web bằng dữ liệu giả thực tế và nhất quán. Nhà phát triển và người kiểm thử có thể kiểm tra các luồng đăng ký, thanh toán và nhập liệu mà không cần gõ giá trị thử nghiệm bằng tay và không cần dùng thông tin của người thật. Dùng như công cụ điền biểu mẫu và tạo dữ liệu giả cho QA, bản demo và phát triển cục bộ.
 
 Điểm nổi bật
 
@@ -17,6 +17,7 @@ FillHub điền biểu mẫu web bằng dữ liệu giả thực tế và nhất
 - Chế độ PII Safe (bật theo mặc định). Các thông tin định danh cá nhân dùng giá trị thử nghiệm dễ nhận biết: địa chỉ e-mail example.com, số điện thoại giữ chỗ và số định danh thử nghiệm không dành cho mục đích sử dụng thật.
 - Hồ sơ danh tính. Dùng một người ngẫu nhiên mới cho mỗi lần điền, hoặc giữ một người cố định. Hồ sơ có thể cố định tên, họ, e-mail, số điện thoại và mật khẩu, để cùng một tài khoản thử nghiệm được dùng ở mọi lần điền.
 - Quy tắc tùy chỉnh. Ánh xạ một bộ chọn CSS sang một loại dữ liệu khi tính năng nhận diện có sẵn không nhận ra một trường. Quy tắc được chỉnh sửa trên trang cài đặt.
+- Trường thanh toán và thông tin cá nhân. Nhận diện số thẻ, ngày hết hạn, CVV, mã dùng một lần, giới tính, tuổi và ngày sinh. Các trường thẻ luôn nhận thẻ thử nghiệm công khai 4242 4242 4242 4242. Người được tạo có độ tuổi từ 18 đến 70, và ngày kết thúc không bao giờ trước ngày bắt đầu.
 - Các hộp kiểm đồng ý (điều khoản sử dụng, chính sách quyền riêng tư và đồng ý KVKK theo luật bảo vệ dữ liệu của Thổ Nhĩ Kỳ) được đánh dấu. Hộp kiểm tiếp thị vẫn để trống.
 - Trường văn bản nhận câu mẫu bằng ngôn ngữ của quốc gia, được rút gọn theo độ dài tối đa của trường.
 - Trường tệp nhận một tệp nhỏ được tạo tự động, khớp với loại tệp được chấp nhận.

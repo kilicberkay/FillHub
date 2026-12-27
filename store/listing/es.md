@@ -7,7 +7,7 @@ Rellena formularios web con datos falsos realistas y coherentes en 15 idiomas. M
 
 ## Description
 
-FillHub rellena formularios web con datos falsos realistas y coherentes. Los desarrolladores y testers pueden probar flujos de registro, compra y entrada de datos sin escribir valores de prueba a mano y sin usar datos de personas reales.
+FillHub rellena formularios web con datos falsos realistas y coherentes. Los desarrolladores y testers pueden probar flujos de registro, compra y entrada de datos sin escribir valores de prueba a mano y sin usar datos de personas reales. Sirve como rellenador de formularios y generador de datos falsos para QA, demostraciones y desarrollo local.
 
 Destacados
 
@@ -17,6 +17,7 @@ Destacados
 - Modo PII Safe (activado por defecto). Los identificadores personales usan valores de prueba evidentes: direcciones de correo de example.com, números de teléfono de ejemplo y números de identidad de prueba que no están pensados para un uso real.
 - Perfiles de identidad. Use una persona aleatoria nueva en cada relleno o mantenga una persona fija. Un perfil puede fijar el nombre, los apellidos, el correo electrónico, el teléfono y la contraseña, de modo que se puede usar la misma cuenta de prueba en cada relleno.
 - Reglas personalizadas. Asigne un selector CSS a un tipo de dato cuando la detección integrada no reconozca un campo. Las reglas se editan en la página de ajustes.
+- Campos de pago y personales. Reconoce el número de tarjeta, la fecha de caducidad, el CVV, el código de un solo uso, el sexo, la edad y la fecha de nacimiento. Los campos de tarjeta reciben siempre la tarjeta de prueba pública 4242 4242 4242 4242. Las personas generadas tienen entre 18 y 70 años, y la fecha de fin nunca es anterior a la de inicio.
 - Las casillas de consentimiento (condiciones de uso, política de privacidad y consentimiento KVKK según la ley turca de protección de datos) se marcan. Las casillas de marketing permanecen sin marcar.
 - Los campos de texto reciben frases de ejemplo en el idioma del país, recortadas a la longitud máxima del campo.
 - Los campos de archivo reciben un pequeño archivo generado que coincide con el tipo de archivo aceptado.
