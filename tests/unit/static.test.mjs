@@ -121,7 +121,7 @@ test('gizlilik: ayar sayfası dış bağlantı dışında uzak kaynak yüklemez'
 
 test('ayar sayfası stil dosyası üretilmiş ve Tailwind sürümünü taşır', () => {
     const css = read('options/options.css');
-    assert.match(css, /tailwindcss v4\.3\.3/);
+    assert.match(css, /tailwindcss v4\.3\.5/);
     assert.ok(css.length > 20000);
 });
 
