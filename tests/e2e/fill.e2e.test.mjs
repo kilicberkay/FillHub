@@ -547,7 +547,7 @@ describe('FillHub uçtan uca', { skip: SKIP, timeout: 300000 }, () => {
                 assert.equal(r.status, 'success');
                 const v = await form.page.eval(`({ dogum: document.getElementById('dogum').value, secim: window.__pickerSelections })`);
                 assert.match(v.dogum, DATE_RE, `gg.aa.yyyy biçiminde olmalı: "${v.dogum}"`);
-                assert.ok(yearOf(v.dogum) >= 2000 && yearOf(v.dogum) <= thisYear, `yıl 2000 ile bu yıl arasında: ${v.dogum}`);
+                assert.ok(yearOf(v.dogum) >= thisYear - 70 && yearOf(v.dogum) <= thisYear - 19, `yetişkin doğum yılı: ${v.dogum}`);
                 assert.ok(v.secim >= 1, 'takvim seçimi kullanılmalı');
             } finally {
                 await closeForm(form);
@@ -562,7 +562,7 @@ describe('FillHub uçtan uca', { skip: SKIP, timeout: 300000 }, () => {
                     await send(env, form.tabId, { action: 'fill' });
                     const vade = await form.page.eval(`document.getElementById('vade').value`);
                     assert.match(vade, DATE_RE, `salt okunur alan takvimle dolmalı: "${vade}"`);
-                    assert.ok(yearOf(vade) >= 2000 && yearOf(vade) <= thisYear, `yıl aralığı: ${vade}`);
+                    assert.ok(yearOf(vade) >= thisYear - 70 && yearOf(vade) <= thisYear - 19, `yetişkin doğum yılı: ${vade}`);
                 } finally {
                     await closeForm(form);
                 }
@@ -1426,6 +1426,45 @@ describe('FillHub uçtan uca', { skip: SKIP, timeout: 300000 }, () => {
                 }
             } finally {
                 await closeForm(form);
+            }
+        });
+
+        it('bitiş başlangıçtan önce olmaz; doğum tarihi yetişkin bir kişiye aittir', async () => {
+            await setStorage(env, { preferredLocale: 'tr-TR', piiSafe: true });
+            const form = await openForm(env);
+            try {
+                // Bitiş alanı bilerek önce gelir: sonuç alanların sırasına bağlı olmamalı
+                await form.page.eval(`document.getElementById('kayit').insertAdjacentHTML('beforeend',
+                    '<input type="date" id="bitis" name="bitis_tarihi"><input type="date" id="bas" name="baslangic_tarihi">'
+                    + '<input type="time" id="saat2" name="end_time"><input type="time" id="saat1" name="start_time">'
+                    + '<input type="date" id="dt" name="dogum_tarihi"><input id="dy" name="dogum_yili">')`);
+                for (let i = 0; i < 8; i++) {
+                    await send(env, form.tabId, { action: 'fill' });
+                    const v = await form.page.eval(`Object.fromEntries(['bas', 'bitis', 'saat1', 'saat2', 'dt', 'dy'].map((id) => [id, document.getElementById(id).value]))`);
+                    assert.ok(v.bas && v.bas <= v.bitis, `tarih sırası: ${v.bas} / ${v.bitis}`);
+                    assert.ok(v.saat1 && v.saat1 <= v.saat2, `saat sırası: ${v.saat1} / ${v.saat2}`);
+                    assert.equal(v.dt.slice(0, 4), v.dy, 'doğum tarihi ve yılı aynı kişiye ait olmalı');
+                    assert.ok(new Date().getFullYear() - Number(v.dy) >= 19, `yetişkin olmalı: ${v.dt}`);
+                }
+            } finally {
+                await closeForm(form);
+            }
+        });
+
+        it('uzantıların çalışamadığı sayfada simgede kısa süre "!" görünür', async () => {
+            const page = await PageSession.open(env.cdp, 'chrome://version');
+            try {
+                await env.cdp.send('Target.activateTarget', { targetId: page.targetId });
+                await wait(300);
+                const tabId = await env.swEval('chrome.tabs.query({ active: true, currentWindow: true }).then(([t]) => t.id)');
+                const badge = () => env.swEval(`chrome.action.getBadgeText({ tabId: ${tabId} })`);
+                await env.swEval(`runTabAction({ id: ${tabId} }, 'fill')`);
+                await wait(200);
+                assert.equal(await badge(), '!');
+                await wait(3300);
+                assert.equal(await badge(), '');
+            } finally {
+                await page.close();
             }
         });
 

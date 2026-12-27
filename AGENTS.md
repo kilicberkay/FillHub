@@ -43,7 +43,7 @@ Tüm yollar depo köküne göredir; eklenti dosyaları `extension/` altındadır
 - `extension/options/` — ayar sayfası (`generator.js` betik olarak yüklenir); persona/şablon yönetimi burada.
   - `ui.src.css` — tasarım kaynağı: `@theme` tokenları (marka skalası, gölgeler), `@utility` yardımcıları,
     form taban kuralları, `@font-face`. `@source` ile `options.html` ve `options.js` taranır. Popup kaynağı yoktur.
-  - `options.css` — **üretilmiş**, elle düzenlenmez: `npm run build:css` (Tailwind CLI 4.3.3, küçültülmüş).
+  - `options.css` — **üretilmiş**, elle düzenlenmez: `npm run build:css` (Tailwind CLI 4.3.5, küçültülmüş).
     `ui.src.css`, `options.html` veya `options.js` sınıf içerdiğinde yeniden üretilmelidir.
   - `i18n.js` — ayar sayfası metinleri, 15 dil; her dilde aynı anahtar kümesi (`tools/verify-data.js` ve birim testi denetler).
   - `fonts/` — Geist ve Geist Mono `woff2` dosyaları (SIL OFL 1.1; lisans `fonts/OFL.txt`). Google Fonts bağlantısı yoktur.
@@ -73,8 +73,8 @@ Tüm yollar depo köküne göredir; eklenti dosyaları `extension/` altındadır
 - Dosya alanları `DataTransfer` + `File` ile doldurulur; `webkitdirectory` alanları atlanır.
   `multiple` alanlara iki dosya yazılır (`ad.pdf`, `ad-2.pdf`).
 - Dosya alanlarında görünürlük kontrolü uygulanmaz (gizli dosya alanı standarttır).
-- Üretilen tarihler 2000 ile bugün arasındadır (`date`, `datetime`; dolayısıyla `month`/`week` alanları ve kişinin
-  `birthDate` değeri de): yıl rastgele seçilir, ay 1-12, gün 1-28 aralığındadır; içinde bulunulan yıl seçilirse ay ve
+- Üretilen tarihler 2000 ile bugün arasındadır (`date`, `datetime`; dolayısıyla `month`/`week` alanları). Kişinin `birthDate`
+  değeri 18-70 yaş aralığındadır ve doğum tarihi alanlarına yazılır; başlangıç/bitiş alanları (`dateRole`) sıralı bir aralık alır. Diğerlerinde yıl rastgele seçilir, ay 1-12, gün 1-28 aralığındadır; içinde bulunulan yıl seçilirse ay ve
   gün bugünü geçmez (gelecek tarih üretilmez). Sabit "bu yıl" tekrarı yapılmaz.
 - Geniş yıl aralığı aylık tıklama bütçesini aşar: uzak hedeflerde takvim önce yıl görünümüne
   atlanır (v3 klavye kısayolları `Shift+Ok` ±1 yıl, `Alt+Ok` ±10 yıl; v2'de başlıkla yıl

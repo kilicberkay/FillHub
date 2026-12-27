@@ -139,6 +139,19 @@ const FillHubDetect = (() => {
         return detected;
     }
 
+    // Tarih alanının rolü: 'birth' (kişinin doğum tarihi), 'start' ya da 'end' (tutarlı aralık); yoksa null
+    const DATE_ROLES = [
+        ['birth', ['birth', 'birthday', 'dob', 'dogum', 'geburtsdatum', 'geburtstag', 'nacimiento', 'nascimento', 'naissance', 'рождения', '出生', '生年月日', '生日', 'الميلاد', 'ميلاد', 'जन्म', 'জন্ম', 'پیدائش', 'lahir', 'sinh']],
+        ['start', ['start', 'begin', 'from', 'check in', 'checkin', 'departure', 'baslangic', 'baslama', 'gidis', 'giris', 'inicio', 'debut', 'beginn', 'startdatum', 'начала', '开始', '開始', 'البداية', 'शुरू', 'শুরু', 'آغاز', 'mulai', 'bắt đầu']],
+        ['end', ['end', 'enddate', 'finish', 'until', 'to', 'check out', 'checkout', 'return', 'bitis', 'donus', 'cikis', 'fin', 'fim', 'ende', 'enddatum', 'окончания', '结束', '終了', 'النهاية', 'समाप्ति', 'শেষ', 'اختتام', 'selesai', 'kết thúc']]
+    ].map(([role, phrases]) => [role, phrases.map(tokenize)]);
+    function dateRole(sources, autocomplete) {
+        if (/(^|\s)bday$/i.test(String(autocomplete || '').trim())) return 'birth';
+        const tokenSets = (sources || []).map(tokenize);
+        const found = DATE_ROLES.find(([, phrases]) => phrases.some(p => tokenSets.some(t => matchesPhrase(t, p))));
+        return found ? found[0] : null;
+    }
+
     // Onay kutusu sınıfı: 'marketing' (bülten, tanıtım), 'consent' (şartlar, gizlilik, KVKK, açık rıza) ya da 'other'.
     // Pazarlama önce denetlenir: bir kutu hem gizlilik hem bülten diyorsa işaretlenmez.
     const MARKETING_WORDS = ['newsletter', 'bülten', 'kampanya', 'promosyon', 'pazarlama', 'reklam', 'marketing', 'promo',
@@ -164,7 +177,7 @@ const FillHubDetect = (() => {
         return 'other';
     }
 
-    return { fold, tokenize, classify, classifyCheckbox, RULES, AUTOCOMPLETE_TYPES };
+    return { fold, tokenize, classify, classifyCheckbox, dateRole, RULES, AUTOCOMPLETE_TYPES };
 })();
 
 if (typeof module !== 'undefined') {

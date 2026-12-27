@@ -227,7 +227,8 @@ const FillHubIdRules = (() => {
         const pick = (s) => s[rndInt(s.length)];
         const base = pick(letters) + pick('AEIOU') + pick(letters) + pick(letters) + ymd
             + (male ? 'H' : 'M') + stateCode + pick(consonants) + pick(consonants) + pick(consonants)
-            + pick('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+            // 17. karakter yüzyılı gösterir: 2000 öncesi rakam, sonrası harf
+            + pick(birthDate < '2000' ? '0123456789' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
         return base + curpCheck(base);
     }
     function curpValid(s) {

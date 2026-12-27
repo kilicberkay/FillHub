@@ -97,7 +97,20 @@ async function fillFieldInFrame(tab, frameId) {
 async function runTabAction(tab, action = 'fill') {
     if (!tab || !Number.isInteger(tab.id)) return [];
     const { preferredLocale } = await chrome.storage.local.get(['preferredLocale']);
-    return runInTab(tab, { action, locale: preferredLocale });
+    const replies = await runInTab(tab, { action, locale: preferredLocale });
+    if (!replies.length) showBlockedBadge(tab.id);
+    return replies;
+}
+
+// Uzantıların çalışamadığı sayfada (chrome://, Web Mağazası) bildirim gösterilemez; simgede kısa süre "!" görünür
+async function showBlockedBadge(tabId) {
+    try {
+        await chrome.action.setBadgeBackgroundColor({ tabId, color: '#c2185b' });
+        await chrome.action.setBadgeText({ tabId, text: '!' });
+        setTimeout(() => chrome.action.setBadgeText({ tabId, text: '' }).catch(() => {}), 3000);
+    } catch (e) {
+        // Sekme bu arada kapanmış olabilir
+    }
 }
 
 // Araç çubuğu simgesi açılır pencere açmaz: tıklandığı anda formu doldurur.

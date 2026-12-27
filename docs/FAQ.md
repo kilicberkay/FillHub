@@ -47,7 +47,7 @@ checkboxes** to check everything. Required boxes are always checked.
 ## Why are dates between 2000 and today?
 
 Dates are spread across that range so that tests do not depend on a single year. Months are 1-12 and days
-1-28, which keeps every date valid for every month.
+1-28, which keeps every date valid for every month. Birth dates are the exception: they belong to a person aged 18 to 70.
 
 ## Does FillHub submit the form?
 
@@ -57,7 +57,7 @@ controls. Buttons such as Cancel, Delete, or Reset are never clicked.
 ## Why does nothing happen on some pages?
 
 Chrome does not let extensions run on its own pages, such as `chrome://` pages, the Chrome Web Store, and the
-new tab page. Open a regular web page with a form and try again.
+new tab page. The toolbar icon shows a short `!` there. Open a regular web page with a form and try again.
 
 ## How do I change the default country or profile?
 
