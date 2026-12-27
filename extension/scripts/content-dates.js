@@ -54,7 +54,7 @@ async function jumpCalendarToYear(input, cal, year, month0) {
             // Görünüm oturana kadar bekle (kısayol devre dışıysa sayaçlar sınırlar)
             for (let i = 0; i < 5 && shownYear() === prevYear; i++) await sleep(40);
         };
-        for (let i = 0; i < 4 && Math.abs(year - (shownYear() ?? year)) >= 10; i++) {
+        for (let i = 0; i < 8 && Math.abs(year - (shownYear() ?? year)) >= 10; i++) {
             await press('Alt', year < shownYear() ? 'ArrowDown' : 'ArrowUp');
         }
         for (let i = 0; i < 12 && shownYear() !== year; i++) {
@@ -71,7 +71,7 @@ async function jumpCalendarToYear(input, cal, year, month0) {
     await sleep(100);
     title().click();
     await sleep(100);
-    for (let i = 0; i < 6 && !yearCell(); i++) {
+    for (let i = 0; i < 9 && !yearCell(); i++) {
         const years = [...cal.querySelectorAll('.datepicker--cell-year')].map(c => +c.getAttribute('data-year'));
         if (!years.length) return false;
         const btn = cal.querySelector(`[data-action="${year < Math.min(...years) ? 'prev' : 'next'}"]`);

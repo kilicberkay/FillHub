@@ -303,8 +303,9 @@ const FakeDataGenerator = (() => {
         const r = resolveLocale(input);
         const male = Math.random() < 0.5;
         const d = randomInt(1, 9);
-        const d0 = randomDateParts();
-        const birthDate = `${d0.year}-${pad2(d0.month)}-${pad2(d0.day)}`;
+        // Yetişkin (18-70 yaş): yaş sınırı olan formlar kabul eder; bu yılki doğum günü geçmemiş olabilir
+        const birthYear = new Date().getFullYear() - randomInt(19, 70);
+        const birthDate = `${birthYear}-${pad2(randomInt(1, 12))}-${pad2(randomInt(1, 28))}`;
         const name = pickName(r.pools, male) || pickName(r.pools, male);
         const city = { ...random(r.profile.cities) };
         const zip = buildPostal(r.profile, city);
@@ -634,10 +635,7 @@ const FakeDataGenerator = (() => {
                     if (pii) return `${pools.testCompany} ${randomInt(1000, 9999)}`;
                     return native ? person.company : person.companyLatin;
                 }
-                case 'website': {
-                    if (pii) return 'https://www.example.org';
-                    return `https://www.${slug(person.companyLatin || person.company)}.com`;
-                }
+                case 'website': return 'https://www.example.org';
                 case 'idNumber': return pii ? person.piiIds.person : person.ids.person;
                 case 'taxId': return pii ? person.piiIds.tax : person.ids.tax;
                 case 'iban': return (pii ? person.piiIds.iban : person.ids.iban) || '';

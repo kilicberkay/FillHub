@@ -125,7 +125,7 @@ PII Safe is **on by default**. It replaces personal identifiers with values that
 | E-mail | `ayse.demir47@example.com` (test domains only) | Same: reserved test domains only |
 | Phone | `5320000000` (operator prefix followed by zeros) | `5320478545` (realistic) |
 | National ID | `11111111110` (checksum-valid test number) | A random checksum-valid number |
-| Company and website | `Test Şirketi 4821`, `https://www.example.org` | Names from the country's company list |
+| Company and website | `Test Şirketi 4821`, `https://www.example.org` | Company names from the country's list; the website stays `https://www.example.org` |
 
 ### Smart field detection
 
@@ -153,7 +153,7 @@ When built-in detection misses a field, map a CSS selector to a data type on the
 - **Consent checkboxes** (terms, privacy, KVKK) are checked, and **marketing checkboxes** (newsletter, campaigns) stay unchecked. Required boxes are always checked. Other boxes are set at random, unless **Check all checkboxes** is on. Turn off **Check consent boxes** to use the random policy for consent boxes too.
 - **Radio groups** receive exactly one choice. Custom-styled checkboxes and radios that hide the native input behind a visible label are filled too.
 - **HTML constraints** are respected: `pattern`, `minlength`, the `min` and `max` limits of date and time fields, and `min`, `max` and `step` of number fields.
-- **Date fields** receive dates between 2000 and today.
+- **Date fields** receive dates between 2000 and today. Birth date fields get the birth date of the person, who is always 18 to 70 years old, and an end date is never before its start date.
 - **Text fields** receive sample sentences in the language of the country profile. Long sentences go into multi-line fields, and values are cut to the field's `maxlength`.
 - **URL fields** receive links to reserved example domains, never to real sites.
 - **File inputs** receive a generated file.

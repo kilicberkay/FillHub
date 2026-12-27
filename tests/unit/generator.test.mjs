@@ -63,6 +63,26 @@ test('yaş, doğum yılı ve cinsiyet kişiyle tutarlıdır', () => {
     assert.equal(G.generate('gender', 'tr-TR', { person }), 'Kadın');
 });
 
+test('üretilen kişi her zaman 18-70 yaşındadır', () => {
+    for (const loc of LANGS) {
+        for (let i = 0; i < 200; i++) {
+            const age = Number(G.generate('age', loc, { person: G.createPerson(loc) }));
+            assert.ok(age >= 18 && age <= 70, `${loc}: yaş ${age}`);
+        }
+    }
+});
+
+test('CURP yüzyıl karakteri doğum yılına uyar', () => {
+    for (let i = 0; i < 100; i++) {
+        assert.match(R.curp.generate('1985-04-12', true, 'DF')[16], /\d/);
+        assert.match(R.curp.generate('2004-04-12', true, 'DF')[16], /[A-Z]/);
+    }
+});
+
+test('web sitesi her ayarda ayrılmış alan adını kullanır', () => {
+    for (const piiSafe of [true, false]) assert.equal(G.generate('website', 'tr-TR', { piiSafe }), 'https://www.example.org');
+});
+
 test('verisi olmayan ülke, verisi kullanılan ülkeyi bildirir', () => {
     assert.equal(G.resolveLocale('en-GB').dataCountry, 'US');
     assert.equal(G.resolveLocale('de-AT').dataCountry, 'DE');

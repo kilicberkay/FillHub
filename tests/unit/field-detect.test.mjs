@@ -63,6 +63,14 @@ test('fold: aksan ve Türkçe harfler sadeleşir', () => {
     assert.equal(D.fold('Đ ß'), 'd ss');
 });
 
+test('tarih rolü: doğum, başlangıç ve bitiş etiketleri', () => {
+    const cases = [['Doğum tarihi', 'birth'], ['Date of birth', 'birth'], ['Start date', 'start'], ['startDate', 'start'],
+        ['Başlangıç tarihi', 'start'], ['Check-in', 'start'], ['End date', 'end'], ['Bitiş tarihi', 'end'], ['Check-out', 'end'],
+        ['Tarih', null], ['Date', null], ['Vade tarihi', null]];
+    for (const [label, role] of cases) assert.equal(D.dateRole([label]), role, label);
+    assert.equal(D.dateRole(['Tarih'], 'section-a bday'), 'birth');
+});
+
 test('bilinmeyen etiket null döner', () => {
     assert.equal(D.classify(['Zzzqqq'], {}), null);
     assert.equal(D.classify([], {}), null);

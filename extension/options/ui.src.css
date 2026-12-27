@@ -3,7 +3,7 @@
  *
  * Tasarım tokenları (marka skalası, gölgeler), metin/odak/tablo yardımcıları, form taban kuralları,
  * onay kutusu işareti ve yüzey dokusu. options.css bu dosyadan `npm run build:css` ile üretilir
- * (Tailwind CSS 4.3.3). options.css elle düzenlenmez; değişiklik buraya yapılıp yeniden üretilir.
+ * (Tailwind CSS 4.3.5). options.css elle düzenlenmez; değişiklik buraya yapılıp yeniden üretilir.
  */
 @import 'tailwindcss' source(none);
 

@@ -10,8 +10,13 @@ All notable changes to FillHub are documented here. The format follows
   always receive the public test card 4242 4242 4242 4242.
 - The settings page says which country's data is used when the selected country has no data set.
 - Curaçao, Kosovo and South Sudan in the country list.
+- The toolbar icon shows a short `!` on pages where extensions cannot run.
 
 ### Fixed
+- Two out of three generated people were under 18, and birth date fields did not match the person. People are now 18 to
+  70 years old, and birth date fields use their birth date.
+- An end date could be before its start date.
+- Website fields pointed to real company sites when PII Safe mode was off.
 - Generated e-mail addresses could use real domains (`mail.com`, `test.com`, `demo.org`), even in PII Safe mode when
   Smart Email Linking was off. Only reserved example domains are used now.
 - Country lists that show the local name, such as "Türkiye", got a random country.

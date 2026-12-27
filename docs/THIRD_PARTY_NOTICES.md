@@ -12,7 +12,7 @@ FillHub includes or uses the following third-party material.
 ## Tailwind CSS (build tool)
 
 - `extension/options/options.css` is generated from `extension/options/ui.src.css` and `extension/options/options.html`
-  with Tailwind CSS 4.3.3 (MIT License, Copyright (c) Tailwind Labs, Inc.). Tailwind is a
+  with Tailwind CSS 4.3.5 (MIT License, Copyright (c) Tailwind Labs, Inc.). Tailwind is a
   development dependency only; it is not shipped as code.
 
 ## Brand and marks

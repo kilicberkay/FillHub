@@ -189,20 +189,32 @@ function assignFieldValue(input, value) {
     }
 }
 
+// Alanın "YYYY-MM-DDTHH:MM" değeri. Doğum tarihi kişiden gelir; başlangıç ve bitiş alanları aynı doldurmada
+// tek bir sıralı aralığı paylaşır (bitiş başlangıçtan önce olmaz).
+function dateTimeFor(input, settings) {
+    const make = () => FakeDataGenerator.generate('datetime', settings.preferredLocale, {});
+    if (settings.chaosMode) return `${FakeDataGenerator.generate('date', settings.preferredLocale, { chaosMode: true })}T99:99`;
+    const role = FillHubDetect.dateRole(fieldTexts(input), input.getAttribute('autocomplete'));
+    if (role === 'birth') return `${sessionData.person.birthDate}T08:00`;
+    if (!role) return make();
+    if (!sessionData.range) sessionData.range = [make(), make()].sort();
+    // Yalnız saat isteyen alanlarda gün bilinmez: aralığın saatleri kendi içinde sıralanır
+    const range = input.type === 'time' ? sessionData.range.map(v => `T${v.slice(11)}`).sort() : sessionData.range;
+    return range[role === 'start' ? 0 : 1];
+}
+
 function fillNativeTypedInput(input, settings) {
-    const locale = settings.preferredLocale;
-    const context = { chaosMode: settings.chaosMode, piiSafe: settings.piiSafe };
     switch (input.type) {
         case 'date':
-            return assignFieldValue(input, FakeDataGenerator.generate('date', locale, context));
+            return assignFieldValue(input, dateTimeFor(input, settings).slice(0, 10));
         case 'datetime-local':
-            return assignFieldValue(input, FakeDataGenerator.generate('datetime', locale, context));
+            return assignFieldValue(input, dateTimeFor(input, settings));
         case 'time':
-            return assignFieldValue(input, FakeDataGenerator.generate('datetime', locale, context).split('T')[1]);
+            return assignFieldValue(input, dateTimeFor(input, settings).split('T')[1]);
         case 'month':
-            return assignFieldValue(input, FakeDataGenerator.generate('date', locale, context).slice(0, 7));
+            return assignFieldValue(input, dateTimeFor(input, settings).slice(0, 7));
         case 'week': {
-            const [y, m, d] = FakeDataGenerator.generate('date', locale, context).split('-').map(Number);
+            const [y, m, d] = dateTimeFor(input, settings).slice(0, 10).split('-').map(Number);
             const parts = isoWeekParts(new Date(y, m - 1, d));
             return assignFieldValue(input, `${parts.year}-W${String(parts.week).padStart(2, '0')}`);
         }
@@ -594,11 +606,7 @@ function fillField(input, settings, checkVisibility = true) {
     // Tarih alanları (yerel veya maskeli) takvim etkileşimiyle doldurulur
     if (input.tagName === 'INPUT' && !NATIVE_TYPED_INPUTS.has(input.type)
         && (type === 'date' || type === 'datetime')) {
-        const iso = FakeDataGenerator.generate('date', settings.preferredLocale, {
-            chaosMode: settings.chaosMode,
-            piiSafe: settings.piiSafe
-        });
-        const isoDate = String(iso).slice(0, 10);
+        const isoDate = dateTimeFor(input, settings).slice(0, 10);
         // Masked text fields (e.g. "gg.aa.yyyy") need the localized shape, not ISO
         const displayValue = formatDateValue(isoDate, detectDateFormat(input));
         snapshotField(input);

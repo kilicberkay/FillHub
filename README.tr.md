@@ -125,7 +125,7 @@ Güvenli mod **varsayılan olarak açıktır**. Kişisel tanımlayıcıları, te
 | E-posta | `ayse.demir47@example.com` (yalnızca test alan adları) | Aynı: yalnızca ayrılmış test alan adları |
 | Telefon | `5320000000` (operatör öneki ve sıfırlar) | `5320478545` (gerçekçi) |
 | TC Kimlik No | `11111111110` (sağlaması geçerli test numarası) | Rastgele, sağlaması geçerli bir numara |
-| Şirket ve web sitesi | `Test Şirketi 4821`, `https://www.example.org` | Ülkenin şirket listesinden adlar |
+| Şirket ve web sitesi | `Test Şirketi 4821`, `https://www.example.org` | Ülkenin şirket listesinden adlar; web sitesi `https://www.example.org` olarak kalır |
 
 ### Akıllı alan tanıma
 
@@ -153,7 +153,7 @@ Yerleşik tanıma bir alanı kaçırırsa, **Özel Kurallar** sayfasında bir CS
 - **Onay kutuları** (şartlar, gizlilik, KVKK) işaretlenir; **pazarlama kutuları** (bülten, kampanya) işaretsiz kalır. Zorunlu kutular her zaman işaretlenir. Diğer kutular rastgele ayarlanır; **Tüm onay kutularını işaretle** açıksa hepsi işaretlenir. **Onay kutularını işaretle** ayarını kapatırsanız onay kutuları da rastgele politikaya girer.
 - **Radyo grupları** yalnızca bir seçenek alır. Asıl girdiyi görünen bir etiketin arkasına gizleyen özel stilli onay kutuları ve radyolar da doldurulur.
 - **HTML kısıtları** uygulanır: `pattern`, `minlength`, tarih ve saat alanlarının `min` ve `max` sınırları.
-- **Tarih alanları** 2000 ile bugün arasında tarihler alır.
+- **Tarih alanları** 2000 ile bugün arasında tarihler alır. Doğum tarihi alanlarına kişinin doğum tarihi yazılır (kişi her zaman 18-70 yaşındadır); bitiş tarihi başlangıçtan önce olmaz.
 - **Metin alanları**, seçilen ülke profilinin dilinde örnek cümleler alır. Uzun cümleler çok satırlı alanlara, değerler alanın `maxlength` sınırına kırpılarak yazılır.
 - **URL alanları** gerçek sitelere değil, ayrılmış örnek alan adlarına bağlantılar alır.
 - **Dosya alanları** üretilmiş bir dosya alır.
