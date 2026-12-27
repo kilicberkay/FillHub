@@ -15,7 +15,8 @@
 
 FillHub, web formlarını gerçekçi ve tutarlı sahte test verileriyle doldurur. Geliştiriciler ve test
 uzmanları kayıt, ödeme ve veri girişi akışlarını elle test değeri yazmadan ve gerçek kişilerin
-bilgilerini kullanmadan test edebilir.
+bilgilerini kullanmadan test edebilir. QA, demo ve yerel geliştirme için form doldurucu ve sahte
+veri üretici olarak kullanılabilir.
 
 Öne çıkanlar
 
@@ -35,6 +36,10 @@ bilgilerini kullanmadan test edebilir.
   test hesabı kullanılır.
 - Özel kurallar. Yerleşik tespit bir alanı tanımadığında bir CSS seçicisi bir veri türüyle
   eşleştirilebilir. Kurallar ayar sayfasında düzenlenir.
+- Ödeme ve kişisel bilgi alanları. Kart numarası, son kullanma tarihi, CVV, tek kullanımlık kod,
+  cinsiyet, yaş ve doğum tarihi tanınır. Kart alanlarına her zaman herkese açık test kartı 4242 4242
+  4242 4242 yazılır. Üretilen kişiler 18-70 yaşındadır ve bitiş tarihi hiçbir zaman başlangıç
+  tarihinden önce olmaz.
 - Onay kutuları (kullanım şartları, gizlilik politikası ve KVKK onayı) işaretlenir. Pazarlama onay
   kutuları işaretsiz kalır.
 - Metin alanlarına ülkenin dilinde örnek cümleler yazılır. Metin, alanın izin verdiği en fazla uzunluğa

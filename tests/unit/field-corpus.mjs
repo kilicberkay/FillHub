@@ -46,6 +46,11 @@ export const LABEL_CORPUS = [
     ['Nama depan', 'firstName'], ['Nama belakang', 'lastName'], ['Nomor telepon', 'phone'],
     // Tiếng Việt
     ['Tên', 'firstName'], ['Số điện thoại', 'phone'],
+    // Kimlik numarası ve ad etiketleri (mağaza demo formlarında tanınmayanlar)
+    ["Numéro d'identité", 'idNumber'], ['Номер удостоверения личности', 'idNumber'], ['Nomor identitas', 'idNumber'],
+    ['Số định danh', 'idNumber'], ['पहचान संख्या', 'idNumber'], ['পরিচয় নম্বর', 'idNumber'], ['شناختی نمبر', 'idNumber'],
+    ['নামের প্রথম অংশ', 'firstName'], ['নামের শেষ অংশ', 'lastName'], ['প্রতিষ্ঠান', 'company'],
+    ['پہلا نام', 'firstName'], ['خاندانی نام', 'lastName'], ['آخری نام', 'lastName'], ['نام', 'fullName'],
     // Öznitelik adları (name/id)
     ['txtAdSoyad', 'fullName'], ['user[first_name]', 'firstName'], ['billing-address-line1', 'address'],
     ['ctl00$TcKimlikNo', 'idNumber'], ['tel', 'phone'], ['tel_no', 'phone'], ['tel-no', 'phone'],

@@ -7,7 +7,7 @@ Mengisi formulir web dengan data palsu yang realistis dan konsisten dalam 15 bah
 
 ## Description
 
-FillHub mengisi formulir web dengan data palsu yang realistis dan konsisten. Pengembang dan penguji dapat menguji alur pendaftaran, checkout, dan entri data tanpa mengetik nilai uji secara manual dan tanpa memakai data orang sungguhan.
+FillHub mengisi formulir web dengan data palsu yang realistis dan konsisten. Pengembang dan penguji dapat menguji alur pendaftaran, checkout, dan entri data tanpa mengetik nilai uji secara manual dan tanpa memakai data orang sungguhan. Gunakan sebagai pengisi formulir dan pembuat data palsu untuk QA, demo, dan pengembangan lokal.
 
 Sorotan
 
@@ -17,6 +17,7 @@ Sorotan
 - Mode PII Safe (aktif secara default). Pengenal pribadi memakai nilai uji yang jelas: alamat e-mail example.com, nomor telepon placeholder, dan nomor identitas uji yang tidak dimaksudkan untuk penggunaan sungguhan.
 - Profil identitas. Gunakan orang acak baru di setiap pengisian, atau pertahankan satu orang tetap. Profil dapat mengunci nama depan, nama belakang, e-mail, nomor telepon, dan kata sandi, sehingga akun uji yang sama dapat dipakai di setiap pengisian.
 - Aturan kustom. Petakan selektor CSS ke jenis data jika deteksi bawaan tidak mengenali sebuah kolom. Aturan diedit di halaman pengaturan.
+- Kolom pembayaran dan data pribadi. Nomor kartu, masa berlaku, CVV, kode sekali pakai, jenis kelamin, usia, dan tanggal lahir dikenali. Kolom kartu selalu menerima kartu uji publik 4242 4242 4242 4242. Orang yang dibuat berusia 18 hingga 70 tahun, dan tanggal akhir tidak pernah mendahului tanggal mulai.
 - Kotak centang persetujuan (ketentuan penggunaan, kebijakan privasi, dan persetujuan KVKK menurut undang-undang perlindungan data Turki) dicentang. Kotak centang pemasaran tetap tidak dicentang.
 - Kolom teks menerima kalimat contoh dalam bahasa negara tersebut, dipendekkan sesuai panjang maksimum kolom.
 - Kolom file menerima file kecil yang dibuat otomatis dan sesuai dengan jenis file yang diterima.

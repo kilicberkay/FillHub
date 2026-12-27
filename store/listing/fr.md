@@ -7,7 +7,7 @@ Remplit les formulaires web avec des données fictives réalistes et cohérentes
 
 ## Description
 
-FillHub remplit les formulaires web avec des données fictives réalistes et cohérentes. Les développeurs et les testeurs peuvent tester les parcours d'inscription, de paiement et de saisie de données sans saisir de valeurs de test à la main et sans utiliser les informations de personnes réelles.
+FillHub remplit les formulaires web avec des données fictives réalistes et cohérentes. Les développeurs et les testeurs peuvent tester les parcours d'inscription, de paiement et de saisie de données sans saisir de valeurs de test à la main et sans utiliser les informations de personnes réelles. Il sert d'outil de remplissage de formulaires et de générateur de données fictives pour la QA, les démos et le développement local.
 
 Points forts
 
@@ -17,6 +17,7 @@ Points forts
 - Mode PII Safe (activé par défaut). Les identifiants personnels utilisent des valeurs de test évidentes : adresses e-mail en example.com, numéros de téléphone fictifs et numéros d'identité de test qui ne sont pas destinés à un usage réel.
 - Profils d'identité. Utilisez une nouvelle personne aléatoire à chaque remplissage, ou conservez une personne fixe. Un profil peut fixer le prénom, le nom, l'adresse e-mail, le numéro de téléphone et le mot de passe, afin d'utiliser le même compte de test à chaque remplissage.
 - Règles personnalisées. Associez un sélecteur CSS à un type de données lorsque la détection intégrée ne reconnaît pas un champ. Les règles se modifient sur la page des paramètres.
+- Champs de paiement et champs personnels. Le numéro de carte, la date d'expiration, le CVV, le code à usage unique, le sexe, l'âge et la date de naissance sont reconnus. Les champs de carte reçoivent toujours la carte de test publique 4242 4242 4242 4242. Les personnes générées ont entre 18 et 70 ans, et une date de fin ne précède jamais la date de début.
 - Les cases de consentement (conditions d'utilisation, politique de confidentialité et consentement KVKK prévu par la loi turque sur la protection des données) sont cochées. Les cases marketing restent décochées.
 - Les champs texte reçoivent des phrases d'exemple dans la langue du pays, raccourcies à la longueur maximale du champ.
 - Les champs de fichier reçoivent un petit fichier généré qui correspond au type de fichier accepté.
