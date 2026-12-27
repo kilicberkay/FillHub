@@ -111,6 +111,8 @@ Names, cities, postal codes, phone numbers, companies, and identity numbers foll
 | Russian | Russia | Chinese | China |
 | Japanese | Japan | | |
 
+Other countries can be selected too, but they have no data set of their own: FillHub uses the country profile of their language (for example, the United States for the United Kingdom), and the settings page says so.
+
 Russian surnames are declined by gender. Names in non-Latin scripts come with Latin spellings that are used for e-mail addresses.
 
 ### PII Safe mode
@@ -120,14 +122,14 @@ PII Safe is **on by default**. It replaces personal identifiers with values that
 | Field | PII Safe on | PII Safe off |
 |---|---|---|
 | Name | Mixed names from the language pools | Same pools |
-| E-mail | `ayse.demir47@example.com` (test domains only) | A realistic-looking address on a generic domain, e.g. `ayse.demir47@mail.com` |
+| E-mail | `ayse.demir47@example.com` (test domains only) | Same: reserved test domains only |
 | Phone | `5320000000` (operator prefix followed by zeros) | `5320478545` (realistic) |
 | National ID | `11111111110` (checksum-valid test number) | A random checksum-valid number |
 | Company and website | `Test Şirketi 4821`, `https://www.example.org` | Names from the country's company list |
 
 ### Smart field detection
 
-Each field is classified from its `type`, its `autocomplete` value, and its texts: `name`, `id`, placeholder, `title`, `aria-label`, `aria-labelledby`, and the attached `<label>`. Number inputs (`type="number"`) can still be recognized as phone, postal code, or ID fields, and receive digits only. The detection corpus covers more than 100 labels across the 15 languages, including tricky ones such as `Soyadınız` (surname), which must not be read as a first name. Select boxes are matched to the country, state, and phone-code options they contain.
+Each field is classified from its `type`, its `autocomplete` value, and its texts: `name`, `id`, placeholder, `title`, `aria-label`, `aria-labelledby`, and the attached `<label>`. Number inputs (`type="number"`) can still be recognized as phone, postal code, or ID fields, and receive digits only. The detection corpus covers more than 100 labels across the 15 languages, including tricky ones such as `Soyadınız` (surname), which must not be read as a first name. Select boxes are matched to the country, state, phone-code, and gender options they contain; country names are also matched in the language of the page. Payment card fields always receive the public test card `4242 4242 4242 4242`, never a random number.
 
 ### Identity profiles
 
@@ -150,7 +152,7 @@ When built-in detection misses a field, map a CSS selector to a data type on the
 - **Match passwords**: "confirm password" fields receive the same value.
 - **Consent checkboxes** (terms, privacy, KVKK) are checked, and **marketing checkboxes** (newsletter, campaigns) stay unchecked. Required boxes are always checked. Other boxes are set at random, unless **Check all checkboxes** is on. Turn off **Check consent boxes** to use the random policy for consent boxes too.
 - **Radio groups** receive exactly one choice. Custom-styled checkboxes and radios that hide the native input behind a visible label are filled too.
-- **HTML constraints** are respected: `pattern`, `minlength`, and the `min` and `max` limits of date and time fields.
+- **HTML constraints** are respected: `pattern`, `minlength`, the `min` and `max` limits of date and time fields, and `min`, `max` and `step` of number fields.
 - **Date fields** receive dates between 2000 and today.
 - **Text fields** receive sample sentences in the language of the country profile. Long sentences go into multi-line fields, and values are cut to the field's `maxlength`.
 - **URL fields** receive links to reserved example domains, never to real sites.

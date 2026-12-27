@@ -71,7 +71,9 @@ export async function launchWithExtension(extensionDir, { headless = true, width
         lang ? `--lang=${lang}` : '',
         'about:blank',
     ].filter(Boolean);
-    const proc = spawn(chrome, args, { stdio: ['ignore', 'ignore', 'pipe'] });
+    // Linux'ta Chromium --lang yerine LANGUAGE değişkenine bakar
+    const env = lang ? { ...process.env, LANGUAGE: lang.replace('-', '_') } : process.env;
+    const proc = spawn(chrome, args, { stdio: ['ignore', 'ignore', 'pipe'], env });
     let stderr = '';
     proc.stderr.on('data', (d) => { stderr += d; });
 

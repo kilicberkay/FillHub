@@ -4,7 +4,7 @@
 export const NUMBER_INPUT_CORPUS = [
     ['Telefon', 'phone'], ['Phone number', 'phone'], ['Posta kodu', 'zip'], ['Zip code', 'zip'],
     ['T.C. Kimlik No', 'idNumber'], ['Vergi Kimlik No', 'taxId'], ['Adet', 'number'], ['Quantity', 'number'],
-    ['Adınız', 'number'], ['Bilinmeyen', 'number'],
+    ['Adınız', 'number'], ['Bilinmeyen', 'number'], ['Yaş', 'age'], ['Card number', 'cardNumber'], ['Doğum yılı', 'birthYear'],
 ];
 
 export const LABEL_CORPUS = [
@@ -51,5 +51,13 @@ export const LABEL_CORPUS = [
     ['ctl00$TcKimlikNo', 'idNumber'], ['tel', 'phone'], ['tel_no', 'phone'], ['tel-no', 'phone'],
     // Negatifler: bu etiketler yanlış türe düşmemeli
     ['Passport number', 'NOT:email'], ['Metadata', 'NOT:date'], ['Organizer', 'NOT:company'],
-    ['Hotel', 'NOT:phone'], ['Total', 'NOT:phone'], ['Kullanıcı adı', 'NOT:email']
+    ['Hotel', 'NOT:phone'], ['Total', 'NOT:phone'], ['Kullanıcı adı', 'NOT:email'],
+    ['Hotel name', 'text'], ['Email subject', 'text'], ['E-mail subject', 'text'], ['Mobile app name', 'text'],
+    ['Vergi dairesi', 'text'], ['Page', 'NOT:age'], ['ID card number', 'idNumber'],
+    // Kart, tek kullanımlık kod, cinsiyet, yaş ve doğum yılı
+    ['Card number', 'cardNumber'], ['Kart numarası', 'cardNumber'], ['Kredi kartı numarası', 'cardNumber'],
+    ['Kart sahibinin adı', 'fullName'], ['Name on card', 'fullName'], ['CVV', 'cardCvv'], ['MM/YY', 'cardExpiry'],
+    ['AA/YYYY', 'cardExpiry'], ['GG/AA/YYYY', 'NOT:cardExpiry'], ['Expiry date', 'date'], ['Son kullanma tarihi', 'date'],
+    ['Doğrulama kodu', 'otp'], ['One-time password', 'otp'], ['Cinsiyetiniz', 'gender'], ['Gender', 'gender'],
+    ['Yaşınız', 'age'], ['Age', 'age'], ['Doğum yılı', 'birthYear'], ['Year of birth', 'birthYear']
 ];

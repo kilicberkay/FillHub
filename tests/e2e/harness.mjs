@@ -89,8 +89,8 @@ export async function startEnv() {
     const cdp = await new Cdp(browser.browserWs).connect();
 
     // Yalnızca bu uzantının servis çalışanı. Tarayıcı --disable-extensions-except ile açıldığı için
-    // chrome-extension:// adresli bir servis çalışanı aday olur; ayrıca chrome.storage erişimi olmalıdır
-    // (bu izin yalnızca FillHub'ın manifestinde var). Hedef adresinin biçimi Chromium sürümüne göre
+    // chrome-extension:// adresli bir servis çalışanı aday olur; yerleşik uzantılar (ör. "Gemini in Chrome")
+    // da chrome.storage kullanabildiği için manifestteki homepage_url ile ayırt edilir. Hedef adresinin biçimi Chromium sürümüne göre
     // değiştiğinden dosya adına bakılmaz. Yavaş makinelerde (CI) ayağa kalkması 30 saniyeye kadar sürebilir.
     let sw = null;
     let sessionId = null;
@@ -113,7 +113,7 @@ export async function startEnv() {
             let ready = false;
             for (let k = 0; k < 10 && !ready; k++) {
                 ready = await cdp.send('Runtime.evaluate', {
-                    expression: "typeof chrome !== 'undefined' && !!chrome.storage",
+                    expression: "typeof chrome !== 'undefined' && !!chrome.storage && String(chrome.runtime.getManifest().homepage_url).endsWith('/FillHub')",
                     returnByValue: true,
                 }, attached.sessionId).then((r) => r.result.value === true).catch(() => false);
                 if (!ready) await wait(300);

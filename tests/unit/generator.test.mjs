@@ -38,12 +38,35 @@ test('e-posta kişiye bağlıdır: aynı kişi aynı e-postayı verir', () => {
     assert.ok(fold(a).startsWith(fold(p.first.l)), `e-posta adı izlemeli: ${a}`);
 });
 
-test('PII Safe e-posta yalnızca ayrılmış alan adlarını kullanır', () => {
+test('e-posta her ayarda yalnızca ayrılmış alan adlarını kullanır', () => {
     const allowed = /@(example\.com|example\.org|test\.example\.com)$/;
-    for (let i = 0; i < 40; i++) {
-        const p = G.createPerson('en-US', {});
-        assert.match(G.generate('email', 'en-US', { person: p, piiSafe: true }), allowed);
+    for (const piiSafe of [true, false]) {
+        for (const smartEmail of [true, false]) {
+            for (let i = 0; i < 40; i++) assert.match(G.generate('email', 'en-US', { piiSafe, smartEmail }), allowed);
+        }
     }
+});
+
+test('kart alanları yalnız bilinen test kartını kullanır; pattern bunu değiştirmez', () => {
+    assert.equal(G.generate('cardNumber', 'tr-TR', { pattern: '\\d{16}' }), '4242424242424242');
+    const yy = String(new Date().getFullYear() + 2);
+    assert.match(G.generate('cardExpiry', 'tr-TR', { placeholder: 'AA/YY' }), new RegExp(`^(0[1-9]|1[0-2])/${yy.slice(2)}$`));
+    assert.match(G.generate('cardExpiry', 'tr-TR', { placeholder: 'MM/YYYY' }), new RegExp(`^(0[1-9]|1[0-2])/${yy}$`));
+    assert.match(G.generate('otp', 'tr-TR', { maxLength: 4 }), /^\d{4}$/);
+    assert.match(G.generate('otp', 'tr-TR', {}), /^\d{6}$/);
+});
+
+test('yaş, doğum yılı ve cinsiyet kişiyle tutarlıdır', () => {
+    const person = { ...G.createPerson('tr-TR'), male: false, birthDate: `${new Date().getFullYear() - 20}-01-01` };
+    assert.equal(G.generate('age', 'tr-TR', { person }), '20');
+    assert.equal(G.generate('birthYear', 'tr-TR', { person }), person.birthDate.slice(0, 4));
+    assert.equal(G.generate('gender', 'tr-TR', { person }), 'Kadın');
+});
+
+test('verisi olmayan ülke, verisi kullanılan ülkeyi bildirir', () => {
+    assert.equal(G.resolveLocale('en-GB').dataCountry, 'US');
+    assert.equal(G.resolveLocale('de-AT').dataCountry, 'DE');
+    assert.equal(G.resolveLocale('tr-TR').dataCountry, 'TR');
 });
 
 test('PII Safe TR telefon: operatör öneki + yedi sıfır (5320000000 biçimi)', () => {

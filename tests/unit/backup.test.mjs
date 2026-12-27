@@ -109,6 +109,19 @@ test('kimlik kaydı: gerçek üretilen kimlik kabul edilir (iç içe nesne ve di
     assert.equal(r.ok, true, JSON.stringify(r));
 });
 
+test('kimlik kaydı: doldurmanın okuduğu alanlardan biri eksikse reddedilir (ayar sayfası kilitlenmez)', () => {
+    const v = (identity) => FillHubBackup.validateBackup(wrap({ profiles: [{ id: 'a', name: 'A', mode: 'fixed', identity }] }), { isValidSelector: simpleSelector });
+    assert.equal(v({}).field, 'profiles');
+    for (const key of ['first', 'last', 'city', 'ids', 'piiIds', 'birthDate', 'phoneNsn', 'emailLocal', 'country']) {
+        const identity = FakeDataGenerator.createIdentity('tr-TR');
+        delete identity[key];
+        assert.equal(v(identity).field, 'profiles', `${key} eksikken reddedilmeli`);
+    }
+    for (const locale of FakeDataGenerator.getCountries().map((c) => FakeDataGenerator.localeForCountry(c.code))) {
+        assert.equal(v(FakeDataGenerator.createIdentity(locale)).ok, true, `${locale}: üretilen kimlik kabul edilmeli`);
+    }
+});
+
 test('özel kurallar: geçersiz seçici, bilinmeyen tür ve fazla kural reddedilir', () => {
     const v = (customRules) => FillHubBackup.validateBackup(wrap({ customRules }), { isValidSelector: simpleSelector, knownTypes: KNOWN_TYPES });
     assert.equal(v([{ selector: 'div[', type: 'firstName' }]).field, 'customRules');

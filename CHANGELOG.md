@@ -3,6 +3,28 @@
 All notable changes to FillHub are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- Payment card number, expiry and CVV, one-time code, gender, age and birth year fields are recognized. Card fields
+  always receive the public test card 4242 4242 4242 4242.
+- The settings page says which country's data is used when the selected country has no data set.
+- Curaçao, Kosovo and South Sudan in the country list.
+
+### Fixed
+- Generated e-mail addresses could use real domains (`mail.com`, `test.com`, `demo.org`), even in PII Safe mode when
+  Smart Email Linking was off. Only reserved example domains are used now.
+- Country lists that show the local name, such as "Türkiye", got a random country.
+- Commercial message, SMS and mailing list consent boxes were checked as if they were terms.
+- Fields that a page redraws after Undo were filled again.
+- A backup with an incomplete fixed person was accepted and broke the settings page.
+- Labels such as "Hotel name", "Email subject", "Mobile app name" and "Vergi dairesi" were read as the wrong type.
+- Number fields with `max` and `step` could receive a value that is not a valid step.
+- "Turks and Caicos Islands" was misspelled.
+
+### Changed
+- The notice is announced by screen readers, and stays longer while it offers Undo. Settings dialogs keep keyboard focus.
+
 ## [1.4.3] - 2026-10-25
 
 ### Changed

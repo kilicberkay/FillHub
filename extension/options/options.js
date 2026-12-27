@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const defaultLocale = document.getElementById('defaultLocale');
     const countrySearch = document.getElementById('countrySearch');
+    const countryNote = document.getElementById('countryNote');
     const smartEmail = document.getElementById('smartEmail');
     const matchPasswords = document.getElementById('matchPasswords');
     const checkAllBoxes = document.getElementById('checkAllBoxes');
@@ -121,6 +122,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof renderProfiles === 'function') renderProfiles();
         if (typeof renderSites === 'function') renderSites();
         if (typeof renderRules === 'function') renderRules();
+        updateCountryNote();
+    }
+
+    // Seçili ülkenin verisi yoksa hangi ülkenin verisinin kullanılacağı belirtilir
+    function updateCountryNote() {
+        const { country, dataCountry } = FakeDataGenerator.resolveLocale(state.preferredLocale);
+        countryNote.hidden = country === dataCountry;
+        const name = new Intl.DisplayNames([document.documentElement.lang], { type: 'region' }).of(dataCountry);
+        countryNote.textContent = currentText.countryLimitedText.replace('{country}', name);
+    }
+
+    // Açık diyalogda Tab odağı içeride tutar (aria-modal tek başına klavyeyi durdurmaz)
+    function trapFocus(dialog) {
+        dialog.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab') return;
+            const items = [...dialog.querySelectorAll('button, input, select')].filter(el => el.getClientRects().length > 0);
+            const first = items[0];
+            const last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
     }
 
     uiLangSelector.addEventListener('change', () => {
@@ -180,10 +202,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return mode === 'fixed' ? currentText.profileBadgeFixed : currentText.profileBadgeRandom;
     }
 
-    // Gösterilen kişi, doldurmanın kullanacağı biçimde: PII Safe açıkken telefon ve e-posta test değerleridir
+    // Gösterilen kişi, doldurmanın kullanacağı biçimde: PII Safe açıkken telefon test değeridir
     function shownPerson(identity) {
         if (!state.piiSafe) return identity;
-        return { ...identity, phoneNsn: identity.phonePii || identity.phoneNsn, emailDomain: identity.piiEmailDomain || identity.emailDomain };
+        return { ...identity, phoneNsn: identity.phonePii || identity.phoneNsn };
     }
 
     // Sabit değer alanlarının adları, kartta "Sabit: E-posta, Şifre" biçiminde gösterilir
@@ -304,7 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 shown = FakeDataGenerator.withNames(shown, pinned.firstName || shown.first.n, pinned.lastName || shown.last.n);
             }
             profilePreviewName.textContent = FakeDataGenerator.describePerson(shown);
-            profilePreviewEmail.textContent = pinned.email || (shown.emailLocal + '@' + shown.emailDomain);
+            profilePreviewEmail.textContent = pinned.email || (shown.emailLocal + '@' + shown.piiEmailDomain);
         }
     }
 
@@ -337,6 +359,8 @@ document.addEventListener('DOMContentLoaded', () => {
         back.focus();
     }
 
+    trapFocus(profileDialog);
+    trapFocus(onboardingModal);
     newProfileBtn.addEventListener('click', (e) => openProfileDialog(null, e.currentTarget));
     profileModeRandom.addEventListener('change', renderDialogPreview);
     profileModeFixed.addEventListener('change', renderDialogPreview);
@@ -404,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Veri tipi adı okunur biçimde gösterilir (firstName → First name); kısaltmalar ayrıca yazılır
-    const TYPE_LABELS = { iban: 'IBAN', taxId: 'Tax ID', idNumber: 'ID number', phoneCode: 'Phone code', zip: 'ZIP code', url: 'URL', email: 'E-mail' };
+    const TYPE_LABELS = { iban: 'IBAN', taxId: 'Tax ID', idNumber: 'ID number', phoneCode: 'Phone code', zip: 'ZIP code', cardCvv: 'Card CVV', otp: 'One-time code', url: 'URL', email: 'E-mail' };
     function dataTypeLabel(type) {
         if (TYPE_LABELS[type]) return TYPE_LABELS[type];
         const words = type.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
@@ -569,7 +593,10 @@ document.addEventListener('DOMContentLoaded', () => {
             updateUILanguage(state.uiLang);
             renderProfiles();
             renderRules();
-            if (!state.onboardingComplete) onboardingModal.style.display = "flex";
+            if (!state.onboardingComplete) {
+                onboardingModal.style.display = "flex";
+                closeOnboarding.focus();
+            }
         });
     }
 
@@ -579,6 +606,7 @@ document.addEventListener('DOMContentLoaded', () => {
     defaultLocale.onchange = () => {
         state.preferredLocale = defaultLocale.value;
         saveState('preferredLocale');
+        updateCountryNote();
     };
     const TOGGLES = { smartEmail, matchPasswords, checkAllBoxes, consentBoxes, piiSafe, autoSubmit };
     Object.entries(TOGGLES).forEach(([key, el]) => {
@@ -594,6 +622,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (changes.preferredLocale && changes.preferredLocale.newValue) {
             state.preferredLocale = changes.preferredLocale.newValue;
             populateCountries(countrySearch.value);
+            updateCountryNote();
         }
         if (changes.profiles && Array.isArray(changes.profiles.newValue)) state.profiles = changes.profiles.newValue;
         if (changes.activeProfileId && changes.activeProfileId.newValue) state.activeProfileId = changes.activeProfileId.newValue;
