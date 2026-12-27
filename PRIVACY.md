@@ -31,7 +31,8 @@ that your data stays on your device.
 | `storage` | Saves your settings locally. |
 | `contextMenus` | Adds the "Fill form with fake data", "Fill this field", "Undo fake fill" and "Settings" items to the right-click menu (the toolbar icon's menu uses the same items). |
 | `scripting` | Injects the fill scripts into a page only after you start a fill. Pages you do not fill run no FillHub code. |
-| `activeTab` | Access to the tab you are looking at, granted only when you click the toolbar icon, press a shortcut, or use a context menu item, and only for that tab. Lets FillHub fill forms on that page, including same-origin iframes. Cross-origin iframes are outside this permission. No access to other sites. |
+| `activeTab` | Access to the tab you are looking at, granted only when you click the toolbar icon, press a shortcut, or use a context menu item, and only for that tab. Lets FillHub fill forms on that page, including same-origin iframes. Iframes from other sites are outside this permission. No access to other sites. |
+| `http://*/*`, `https://*/*` (optional) | Off by default and never asked for at install. If you turn on **Fill iframes from other sites**, Chrome asks for this access so that FillHub can fill iframes that come from another site. It is used only in the tab where you start a fill. Turning the setting off removes the permission. Captcha iframes are never touched. |
 
 ## Fake data
 

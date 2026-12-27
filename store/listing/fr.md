@@ -25,7 +25,7 @@ Points forts
 - Le mode chaos remplit les champs avec des valeurs inhabituelles pour les tests de type fuzz.
 - La fonction d'annulation rétablit le formulaire dans l'état qu'il avait avant le dernier remplissage.
 - Les paramètres peuvent être sauvegardés dans un fichier JSON local. Le rapport de diagnostic destiné aux signalements de bogues contient des compteurs et des paramètres de base, mais aucun nom, aucune valeur de champ et aucune adresse de site.
-- Fonctionne dans les iframes de même origine et garde les valeurs synchronisées avec les frameworks JavaScript. Les iframes d'une autre origine sont hors du périmètre de l'autorisation activeTab et ne sont pas remplies.
+- Fonctionne dans les iframes de même origine et garde les valeurs synchronisées avec les frameworks JavaScript. Les iframes d'autres sites sont remplies si vous activez l'accès facultatif dans les paramètres.
 
 Mode d'emploi
 

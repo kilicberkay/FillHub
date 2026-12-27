@@ -48,8 +48,8 @@ Highlights
 - Undo restores the form to the state it had before the last fill.
 - Settings can be backed up to a local JSON file. The diagnostics report for bug reports contains
   counts and basic settings, but no names, field values, or site addresses.
-- Works in same-origin iframes and keeps values in sync with JavaScript frameworks. Cross-origin
-  iframes are outside the activeTab permission and are not filled.
+- Works in same-origin iframes and keeps values in sync with JavaScript frameworks. Iframes
+  from other sites are filled if you turn on the optional access in the settings.
 
 How to use
 
@@ -91,8 +91,12 @@ validation. Do not use generated data for real applications, purchases, or ident
 - **activeTab:** FillHub reads and fills only the tab the user is looking at, and only after the user
   clicks the toolbar icon, presses a shortcut, or uses the context menu. The permission is
   granted for that tab only, and it ends when the user leaves the tab. FillHub has no host access to
-  all sites and does not read pages in the background. Content scripts inject into the frames of that tab
+  all sites by default and does not read pages in the background. Content scripts inject into the frames of that tab
   (including forms inside same-origin iframes) only after the user's action.
+- **Optional host access (http://*/*, https://*/*):** off by default and never requested at install. Payment and
+  sign-up forms are often embedded from another site, and `activeTab` does not cover those iframes. The user can
+  turn on "Fill iframes from other sites" in the settings; Chrome then asks for the permission, and turning it off
+  removes it. It is used only to fill iframes in the current tab after the user starts a fill.
 
 Remote code: none. The extension ships all its code in the package and makes no network requests.
 Data collection: none.

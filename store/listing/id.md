@@ -25,7 +25,7 @@ Sorotan
 - Mode kacau mengisi kolom dengan nilai yang tidak biasa untuk pengujian gaya fuzz.
 - Fitur batalkan mengembalikan formulir ke keadaan sebelum pengisian terakhir.
 - Pengaturan dapat dicadangkan ke berkas JSON lokal. Laporan diagnostik untuk pelaporan bug berisi jumlah dan pengaturan dasar, tetapi tidak berisi nama, nilai kolom, atau alamat situs.
-- Berfungsi di iframe dengan asal yang sama dan menjaga nilai tetap sinkron dengan framework JavaScript. Iframe lintas asal berada di luar izin activeTab dan tidak diisi.
+- Berfungsi di iframe dengan asal yang sama dan menjaga nilai tetap sinkron dengan framework JavaScript. Iframe dari situs lain diisi jika Anda mengaktifkan akses opsional di pengaturan.
 
 Cara menggunakan
 

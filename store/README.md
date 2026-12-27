@@ -41,8 +41,8 @@ machine needs fonts for every script the languages use (CJK, Arabic, Devanagari,
 5. In **Privacy practices**, declare: no data collected, no data sold or transferred, no remote code.
    Give the permission justifications from the listing. Use the privacy policy URL
    `https://github.com/kilicberkay/FillHub/blob/main/PRIVACY.md`.
-6. Submit for review. The package uses `activeTab` (no host access to all sites); keep the `activeTab`
-   justification from the listing handy.
+6. Submit for review. The package uses `activeTab`; access to all sites is optional and off by default. Keep both
+   justifications from the listing handy.
 
 ## Before each submission
 

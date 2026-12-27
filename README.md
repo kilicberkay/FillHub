@@ -158,7 +158,7 @@ When built-in detection misses a field, map a CSS selector to a data type on the
 - **URL fields** receive links to reserved example domains, never to real sites.
 - **File inputs** receive a generated file.
 - **Auto-submit** (off by default) clicks the real submit button of the form that was filled, not another form on the page (a search box, for example). Fake buttons and destructive controls such as Cancel or Delete are never clicked. Sites can be excluded from auto-submit on the **General** page; fields are still filled there.
-- **Works inside same-origin iframes**, skips disabled and read-only fields, and keeps framework state (React, Vue) in sync with the values it writes. Cross-origin iframes are outside the `activeTab` grant and are left untouched.
+- **Works inside same-origin iframes**, skips disabled and read-only fields, and keeps framework state (React, Vue) in sync with the values it writes. Iframes from other sites (many payment forms, for example) and sandboxed iframes need more access: turn on **Fill iframes from other sites** on the **General** page and accept Chrome's question. It is off by default, and turning it off removes the permission. Captcha iframes are never touched.
 
 ### Captchas are never clicked
 

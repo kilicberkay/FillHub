@@ -97,7 +97,8 @@ that gets published is the one that is tested.
 
 ## Host access
 
-The manifest asks for `storage`, `contextMenus`, `scripting` and `activeTab`. There is no host permission.
+The manifest asks for `storage`, `contextMenus`, `scripting` and `activeTab`. There is no required host
+permission; `optional_host_permissions` is requested only from the settings page (see the last item below).
 `activeTab` gives access to the current tab only after a user gesture: a click on the toolbar icon (which fills
 immediately), a keyboard shortcut, or a context menu item. Access ends when the user leaves the tab.
 
@@ -114,4 +115,6 @@ Consequences in the code:
 - Store listing (`store/listing/`), `store/privacy-policy.md` and `PRIVACY.md` describe `activeTab` and no
   longer mention `<all_urls>`. Keep them in step with the manifest; a unit test checks there is no `host_permissions`.
 - `activeTab` grants host permission for the tab's main frame origin. Same-origin iframes are injected and filled;
-  cross-origin iframes are not. The browser tests cover both cases (`frames` and `frames-cross-origin`).
+  cross-origin and sandboxed iframes are not, unless the user grants the optional host access with **Fill iframes from
+  other sites**. The setting is not stored: the granted permission is the setting. Captcha provider iframes are never
+  injected (`CAPTCHA_FRAME` in `background.js`). The browser tests cover all cases (`frames`, `frames-cross-origin`).

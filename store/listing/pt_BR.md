@@ -25,7 +25,7 @@ Destaques
 - O modo caos preenche os campos com valores incomuns para testes do tipo fuzz.
 - A função Desfazer restaura o formulário ao estado anterior ao último preenchimento.
 - As configurações podem ser salvas em um arquivo JSON local. O relatório de diagnóstico para relatar erros contém contagens e configurações básicas, mas nenhum nome, valor de campo ou endereço de site.
-- Funciona em iframes da mesma origem e mantém os valores sincronizados com frameworks JavaScript. Iframes de outra origem ficam fora da permissão activeTab e não são preenchidos.
+- Funciona em iframes da mesma origem e mantém os valores sincronizados com frameworks JavaScript. Iframes de outros sites são preenchidos se você ativar o acesso opcional nas configurações.
 
 Como usar
 

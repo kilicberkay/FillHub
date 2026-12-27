@@ -25,7 +25,7 @@ FillHub điền biểu mẫu web bằng dữ liệu giả thực tế và nhất
 - Chế độ hỗn loạn điền các trường bằng giá trị bất thường để kiểm thử kiểu fuzz.
 - Tính năng hoàn tác khôi phục biểu mẫu về trạng thái trước lần điền gần nhất.
 - Có thể sao lưu cài đặt ra tệp JSON cục bộ. Báo cáo chẩn đoán dùng khi báo lỗi chứa số đếm và các cài đặt cơ bản, nhưng không chứa tên, giá trị trường hay địa chỉ trang web.
-- Hoạt động trong iframe cùng nguồn gốc và giữ giá trị đồng bộ với các framework JavaScript. Iframe khác nguồn gốc nằm ngoài phạm vi quyền activeTab và không được điền.
+- Hoạt động trong iframe cùng nguồn gốc và giữ giá trị đồng bộ với các framework JavaScript. Iframe từ trang web khác được điền nếu bạn bật quyền truy cập tùy chọn trong cài đặt.
 
 Cách sử dụng
 

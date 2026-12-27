@@ -19,6 +19,6 @@ collect, transmit, sell, or share any personal data.
   obvious test values. Generated identity numbers may pass public checksum rules; do not use them for
   any real purpose.
 
-Permissions: `storage` (local settings), `contextMenus` (right-click menu, including Settings), `scripting` (injects the fill scripts only when you start a fill), and `activeTab` (access to the tab you are looking at, granted only when you click the toolbar icon, press a shortcut, or use the context menu, and only for that tab).
+Permissions: `storage` (local settings), `contextMenus` (right-click menu, including Settings), `scripting` (injects the fill scripts only when you start a fill), and `activeTab` (access to the tab you are looking at, granted only when you click the toolbar icon, press a shortcut, or use the context menu, and only for that tab). Optional access to all sites is off by default; it is requested only if you turn on "Fill iframes from other sites", is used only to fill iframes in the tab where you start a fill, and is removed when you turn the setting off.
 
 Full policy with contact information: https://github.com/kilicberkay/FillHub/blob/main/PRIVACY.md

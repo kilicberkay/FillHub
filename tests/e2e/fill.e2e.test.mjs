@@ -2,6 +2,9 @@
 // Çalıştırma: node --test tests/e2e/   (Chromium yoksa atlanır; CHROME_BIN ile yol verilebilir)
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { PageSession, wait } from '../../tools/lib/browser.mjs';
 import { chromeAvailable, startEnv, setStorage, openForm, send, readForm, closeForm, pressShortcut, EXT } from './harness.mjs';
@@ -854,6 +857,48 @@ describe('FillHub uçtan uca', { skip: SKIP, timeout: 300000 }, () => {
             }
         });
 
+        // Chrome'un izin sorusu testte onaylanamaz: izin verilmiş durum, aynı erişimi zorunlu isteyen geçici bir kopyayla sınanır
+        it('site erişimi varken diğer sitelerin ve sandbox iframe\'leri dolar ve geri alınır; captcha iframe\'ine dokunulmaz', async () => {
+            const source = process.env.FILLHUB_EXT_DIR;
+            const copy = mkdtempSync(join(tmpdir(), 'fillhub-izin-'));
+            let granted;
+            try {
+                cpSync(source || EXT, copy, { recursive: true });
+                const manifest = JSON.parse(readFileSync(join(copy, 'manifest.json'), 'utf8'));
+                manifest.host_permissions = manifest.optional_host_permissions;
+                writeFileSync(join(copy, 'manifest.json'), JSON.stringify(manifest));
+                process.env.FILLHUB_EXT_DIR = copy;
+                granted = await startEnv();
+                await setStorage(granted, { preferredLocale: 'tr-TR', piiSafe: true, onboardingComplete: true });
+                const form = await openForm(granted, { fixture: 'frames-cross-origin', host: 'fillhub.test' });
+                await form.page.eval(`(() => {
+                    window.__byPath = {};
+                    addEventListener('message', (e) => { if (e.data?.fillhubCross) window.__byPath[[...document.querySelectorAll('iframe')].find((f) => f.contentWindow === e.source)?.id] = e.data.fillhubCross; });
+                    for (const [id, path, sandbox] of [['captcha', '/recaptcha/api2/bframe'], ['kum', '/', 'allow-scripts allow-forms']]) {
+                        const f = document.createElement('iframe');
+                        f.id = id;
+                        f.style.cssText = 'width:600px;height:300px';
+                        if (sandbox) f.setAttribute('sandbox', sandbox);
+                        f.src = 'http://cross.test:' + location.port + path + '?page=cross-frame';
+                        document.body.appendChild(f);
+                    }
+                })()`);
+                const filled = (id) => form.page.eval(`(window.__byPath[${JSON.stringify(id)}] || []).filter(Boolean).length`);
+                await form.page.waitFor('window.__byPath.captcha && window.__byPath.kum && window.__byPath.cerceve', 10000);
+                await granted.swEval(`runTabAction({ id: ${form.tabId} }, 'fill')`);
+                await wait(700);
+                assert.deepEqual([await filled('cerceve'), await filled('kum'), await filled('captcha')], [2, 2, 0]);
+                await granted.swEval(`runTabAction({ id: ${form.tabId} }, 'undo')`);
+                await wait(700);
+                assert.deepEqual([await filled('cerceve'), await filled('kum')], [0, 0], 'geri alma iframe\'leri de kapsamalı');
+            } finally {
+                if (source === undefined) delete process.env.FILLHUB_EXT_DIR;
+                else process.env.FILLHUB_EXT_DIR = source;
+                if (granted) await granted.close();
+                rmSync(copy, { recursive: true, force: true });
+            }
+        });
+
         it('üst sayfadaki görünür captcha, iframe içindeki formun otomatik gönderilmesini engeller', async () => {
             await setStorage(env, { preferredLocale: 'tr-TR', piiSafe: true, onboardingComplete: true, autoSubmit: true });
             const form = await openForm(env, { fixture: 'frames' });
@@ -1143,6 +1188,23 @@ describe('FillHub uçtan uca', { skip: SKIP, timeout: 300000 }, () => {
                 await toggle(page, 'smartEmail');
                 await wait(200);
                 assert.equal((await stored()).preferredLocale, 'tr-TR');
+            } finally {
+                await page.close();
+            }
+        });
+
+        it('diğer sitelerin iframe\'leri: varsayılan kapalı, açınca izin istenir, reddedilirse kapalı kalır', async () => {
+            await setStorage(env, { preferredLocale: 'tr-TR', uiLang: 'en', onboardingComplete: true });
+            const page = await openSettings();
+            const box = (prop) => page.eval(`document.getElementById('crossFrames').${prop}`);
+            try {
+                await wait(200);
+                assert.equal(await box('checked'), false, 'izin varsayılan olarak yok');
+                await page.eval(`chrome.permissions.request = async (p) => { window.__asked = p; return false; }`);
+                await box('click()');
+                await wait(200);
+                assert.deepEqual(await page.eval('window.__asked'), { origins: ['http://*/*', 'https://*/*'] });
+                assert.equal(await box('checked'), false, 'reddedilince kutu kapalı görünmeli');
             } finally {
                 await page.close();
             }
