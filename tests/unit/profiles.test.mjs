@@ -31,12 +31,13 @@ test('sabit değerler: aktif profil değilse ya da değer yoksa boş nesne döne
 
 test('withNames: sabit ad ve soyad tam ad ve e-posta yerel kısmına yansır', () => {
     const person = G.createPerson('tr-TR');
+    const before = structuredClone(person);
     const p = G.withNames(person, 'Ayşe', 'Demir');
     assert.equal(p.first.n, 'Ayşe');
     assert.equal(p.last.n, 'Demir');
     assert.equal(p.fullNative, 'Ayşe Demir');
     assert.match(p.emailLocal, /^ayse\.demir\d{2}$/, `e-posta yerel kısmı adla tutarlı olmalı: ${p.emailLocal}`);
-    assert.equal(person.first.n === 'Ayşe', false, 'özgün kişi değişmez');
+    assert.deepEqual(person, before, 'özgün kişi değişmez');
 });
 
 test('withNames: e-posta yerel kısmının iki haneli eki korunur', () => {
