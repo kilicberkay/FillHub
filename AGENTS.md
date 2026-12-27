@@ -10,7 +10,8 @@ Doldurma mantığı sayfa bağlamında içerik betiği olarak çalışır.
 Tüm yollar depo köküne göredir; eklenti dosyaları `extension/` altındadır (ör. `extension/scripts/content.js`).
 - `extension/manifest.json` — MV3 tanımı. İçerik betikleri manifestte tanımlı değildir; `background.js` içindeki `CONTENT_FILES` listesi,
   kullanıcı doldurmayı başlattığında `chrome.scripting` ile her çerçeveye (eksik olanlara) enjekte edilir.
-  İzinler `storage`, `contextMenus`, `scripting` ve `activeTab` ile sınırlıdır; host izni (`<all_urls>`) yoktur.
+  İzinler `storage`, `contextMenus`, `scripting` ve `activeTab` ile sınırlıdır; zorunlu host izni yoktur. `optional_host_permissions` yalnız ayar sayfasındaki
+  "Diğer sitelerin iframe'lerini doldur" ile istenir (durum depoda tutulmaz, iznin kendisidir); captcha iframe'lerine betik enjekte edilmez (`CAPTCHA_FRAME`).
   Araç çubuğu simgesinin açılır penceresi yoktur: tıklama `chrome.action.onClicked` ile formu hemen doldurur.
   Sekme erişimi yalnızca kullanıcı eylemiyle (simge tıklaması, kısayol, sağ tık menüsü) verilir ve sekmeden ayrılınca biter.
 - `extension/scripts/locale-data.js` — `FillHubLocaleData`: 15 dilin havuzları (ad, soyad, Latin karşılıklar,

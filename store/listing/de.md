@@ -25,7 +25,7 @@ Funktionen im Überblick
 - Der Chaos-Modus füllt Felder mit ungewöhnlichen Werten für Fuzz-Tests.
 - Die Rückgängig-Funktion stellt den Zustand des Formulars vor der letzten Füllung wieder her.
 - Einstellungen lassen sich in einer lokalen JSON-Datei sichern. Der Diagnosebericht für Fehlermeldungen enthält Zählwerte und grundlegende Einstellungen, aber keine Namen, Feldwerte oder Website-Adressen.
-- Funktioniert in iframes derselben Herkunft und hält Werte mit JavaScript-Frameworks synchron. iframes anderer Herkunft liegen außerhalb der activeTab-Berechtigung und werden nicht ausgefüllt.
+- Funktioniert in iframes derselben Herkunft und hält Werte mit JavaScript-Frameworks synchron. iframes anderer Websites werden ausgefüllt, wenn Sie den optionalen Zugriff in den Einstellungen aktivieren.
 
 So verwenden Sie FillHub
 

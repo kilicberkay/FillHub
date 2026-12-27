@@ -158,7 +158,7 @@ Yerleşik tanıma bir alanı kaçırırsa, **Özel Kurallar** sayfasında bir CS
 - **URL alanları** gerçek sitelere değil, ayrılmış örnek alan adlarına bağlantılar alır.
 - **Dosya alanları** üretilmiş bir dosya alır.
 - **Otomatik gönderim** (varsayılan olarak kapalı) doldurmadan sonra, doldurulan formun gerçek gönderim düğmesine basar; sayfadaki başka bir forma (ör. arama kutusu) basmaz. İptal, Sil gibi sahte veya yıkıcı düğmelere hiçbir zaman basılmaz. **Genel** sayfasında siteler otomatik gönderimin dışında tutulabilir; bu sitelerde alanlar yine doldurulur.
-- **Aynı kökenli iframe içinde çalışır**, devre dışı ve salt okunur alanları atlar, yazdığı değerleri React ve Vue gibi çerçevelerin durumuyla senkron tutar. Çapraz kökenli iframe'ler `activeTab` izninin dışındadır ve doldurulmaz.
+- **Aynı kökenli iframe içinde çalışır**, devre dışı ve salt okunur alanları atlar, yazdığı değerleri React ve Vue gibi çerçevelerin durumuyla senkron tutar. Başka sitelerden gelen (ör. çoğu ödeme formu) ve `sandbox` ile kısıtlanmış iframe'ler ek erişim ister: **Genel** sayfasında **Diğer sitelerin iframe'lerini doldur** seçeneğini açıp Chrome'un sorusunu onaylayın. Varsayılan olarak kapalıdır; kapatınca izin kaldırılır. Captcha iframe'lerine hiçbir zaman dokunulmaz.
 
 ### Captcha'lara asla tıklanmaz
 

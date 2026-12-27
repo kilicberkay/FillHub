@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const consentBoxes = document.getElementById('consentBoxes');
     const piiSafe = document.getElementById('piiSafe');
     const autoSubmit = document.getElementById('autoSubmit');
+    const crossFrames = document.getElementById('crossFrames');
 
     const profilesList = document.getElementById('profilesList');
     const newProfileBtn = document.getElementById('newProfileBtn');
@@ -615,6 +616,23 @@ document.addEventListener('DOMContentLoaded', () => {
             saveState(key);
         };
     });
+
+    // Diğer sitelerin iframe'leri: durum ayrıca saklanmaz, Chrome'daki isteğe bağlı site izninin kendisidir
+    const ALL_SITES = { origins: chrome.runtime.getManifest().optional_host_permissions };
+
+    async function showCrossFrames() {
+        crossFrames.checked = await chrome.permissions.contains(ALL_SITES);
+    }
+    crossFrames.onchange = async () => {
+        try {
+            await (crossFrames.checked ? chrome.permissions.request(ALL_SITES) : chrome.permissions.remove(ALL_SITES));
+        } finally {
+            showCrossFrames(); // kullanıcı izni reddettiyse kutu eski durumuna döner
+        }
+    };
+    chrome.permissions.onAdded.addListener(showCrossFrames);
+    chrome.permissions.onRemoved.addListener(showCrossFrames);
+    showCrossFrames();
 
     // Başka bir ayar sekmesi ülke veya profil değiştirirse bu sayfa da güncellenir
     chrome.storage.onChanged.addListener((changes, area) => {

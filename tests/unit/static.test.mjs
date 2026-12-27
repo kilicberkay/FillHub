@@ -19,6 +19,7 @@ test('manifest: MV3, izinler storage, contextMenus, scripting ve activeTab; host
     assert.equal(manifest.content_scripts, undefined, 'içerik betikleri otomatik enjekte edilmemeli');
     // Sekme erişimi yalnızca kullanıcı eylemiyle (kısayol, menü, simge) verilir; kalıcı host izni yoktur
     assert.equal(manifest.host_permissions, undefined, 'host_permissions olmamalı (activeTab kullanılır)');
+    assert.deepEqual(manifest.optional_host_permissions, ['http://*/*', 'https://*/*'], 'site erişimi yalnız isteğe bağlı olabilir');
 });
 
 test('manifest: araç çubuğu simgesi açılır pencere açmaz, tıklama doğrudan doldurur', () => {

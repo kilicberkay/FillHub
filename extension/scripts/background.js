@@ -7,15 +7,21 @@ const CONTENT_FILES = ["scripts/locale-data.js", "scripts/id-rules.js", "scripts
 // doldurma, kullanıcı eyleminden sonra mesajla başlar.
 const IMMEDIATE = { injectImmediately: true };
 
+// Captcha sağlayıcılarının iframe'leri. Site erişimi izni açıkken bunlara da ulaşılabilir; betik hiç enjekte edilmez,
+// böylece captcha'nın içindeki alanlara dokunulmaz (CAPTCHA_SELECTORS ile aynı adresler).
+const CAPTCHA_FRAME = /recaptcha|hcaptcha|challenges\.cloudflare\.com/;
+
 // Her çerçevede içerik betiği yoksa enjekte eder; zaten yüklü olanlara dokunmaz
 async function ensureContentScripts(tabId) {
     try {
         const frames = await chrome.scripting.executeScript({
             target: { tabId, allFrames: true },
             ...IMMEDIATE,
-            func: () => window.__fillhubInjected === true
+            func: () => ({ injected: window.__fillhubInjected === true, url: location.href })
         });
-        const frameIds = frames.filter((f) => f.result !== true).map((f) => f.frameId);
+        const frameIds = frames
+            .filter((f) => f.result && !f.result.injected && (f.frameId === 0 || !CAPTCHA_FRAME.test(f.result.url)))
+            .map((f) => f.frameId);
         if (frameIds.length === 0) return;
         await chrome.scripting.executeScript({ target: { tabId, frameIds }, ...IMMEDIATE, files: CONTENT_FILES });
     } catch (e) {

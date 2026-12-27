@@ -6,6 +6,8 @@ All notable changes to FillHub are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- **Fill iframes from other sites** (off by default) fills iframes from another site and sandboxed iframes, such as embedded
+  payment forms. Chrome asks for the access when you turn it on; turning it off removes it.
 - Payment card number, expiry and CVV, one-time code, gender, age and birth year fields are recognized. Card fields
   always receive the public test card 4242 4242 4242 4242.
 - The settings page says which country's data is used when the selected country has no data set.

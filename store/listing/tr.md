@@ -49,8 +49,8 @@ bilgilerini kullanmadan test edebilir.
 - Geri alma, formu son doldurmadan önceki durumuna döndürür.
 - Ayarlar yerel bir JSON dosyasına yedeklenebilir. Hata bildirimleri için hazırlanan tanılama raporu
   sayıları ve temel ayarları içerir; ad, alan değeri veya site adresi içermez.
-- Aynı kökenli iframe'lerde çalışır ve değerleri JavaScript framework'leriyle senkronize tutar. Farklı
-  kökenli iframe'ler activeTab izninin kapsamı dışındadır ve doldurulmaz.
+- Aynı kökenli iframe'lerde çalışır ve değerleri JavaScript framework'leriyle senkronize tutar. Diğer
+  sitelerin iframe'leri, ayarlardaki isteğe bağlı erişim açılırsa doldurulur.
 
 Nasıl kullanılır
 
@@ -94,9 +94,13 @@ kullanmayın.
   menü) doldurulan sayfaya enjekte eder. Kullanılmayan sayfalarda FillHub kodu çalışmaz.
 - **activeTab:** FillHub yalnızca kullanıcının baktığı sekmede çalışır ve yalnızca kullanıcı araç çubuğu
   simgesine tıkladığında, bir kısayola bastığında ya da bağlam menüsünü kullandığında işlem yapar. İzin
-  yalnızca o sekme için verilir ve kullanıcı sekmeden ayrıldığında biter. Tüm sitelere erişim izni yoktur;
+  yalnızca o sekme için verilir ve kullanıcı sekmeden ayrıldığında biter. Varsayılan olarak tüm sitelere erişim izni yoktur;
   arka planda sayfa okumaz. İzin ana çerçevenin kökenini kapsar; aynı kökenli iframe'ler doldurulur,
   çapraz kökenli iframe'ler doldurulmaz.
+- **İsteğe bağlı site erişimi (http://*/*, https://*/*):** varsayılan olarak kapalıdır ve kurulumda istenmez. Ödeme ve
+  kayıt formları çoğu zaman başka bir siteden gömülür; `activeTab` bu iframe'leri kapsamaz. Kullanıcı ayarlarda
+  "Diğer sitelerin iframe'lerini doldur" seçeneğini açarsa Chrome izin ister, kapatınca izin kaldırılır. Yalnızca
+  kullanıcı doldurmayı başlattığında, bulunduğu sekmedeki iframe'leri doldurmak için kullanılır.
 
 Uzaktan kod: yok. Uzantı tüm kodunu paketin içinde taşır ve ağ isteği yapmaz. Veri toplama: yok.
 

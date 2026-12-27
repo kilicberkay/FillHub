@@ -24,7 +24,9 @@ events, so framework state updates the same way it does for typed text.
 
 Yes, for same-origin iframes. The `activeTab` permission covers the tab's main frame origin, so the
 content script is injected into the top page and its same-origin frames; they use the same settings and
-the same person. Cross-origin iframes are outside that grant and are left untouched.
+the same person. For iframes from other sites and sandboxed
+iframes, turn on **Fill iframes from other sites** in **General**. Chrome then asks once for access to all sites;
+FillHub still acts only when you start a fill.
 
 ## What does PII Safe mode do?
 

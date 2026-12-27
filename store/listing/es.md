@@ -25,7 +25,7 @@ Destacados
 - El modo caos rellena los campos con valores inusuales para pruebas de tipo fuzz.
 - La función Deshacer restaura el formulario al estado que tenía antes del último relleno.
 - Los ajustes se pueden guardar en un archivo JSON local. El informe de diagnóstico para notificar errores contiene recuentos y ajustes básicos, pero no nombres, valores de campos ni direcciones de sitios.
-- Funciona en iframes del mismo origen y mantiene los valores sincronizados con frameworks de JavaScript. Los iframes de otro origen quedan fuera del permiso activeTab y no se rellenan.
+- Funciona en iframes del mismo origen y mantiene los valores sincronizados con frameworks de JavaScript. Los iframes de otros sitios se rellenan si activa el acceso opcional en los ajustes.
 
 Cómo usarlo
 
