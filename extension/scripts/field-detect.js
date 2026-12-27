@@ -41,9 +41,20 @@ const FillHubDetect = (() => {
     // Öncelik sırası: özel türler genel olanlardan önce. "Firma adı" → company, "Kullanıcı adı" → username,
     // "Ad Soyad" → fullName (güçlü), "Name" → fullName (zayıf, ad/soyaddan sonra).
     const RULE_DEFS = [
+        // Tür sözcüğü taşıyan ama o türden olmayan etiketler: genel kurallara düşmeden metin sayılır
+        ['text', ['vergi dairesi', 'vergi daireniz', 'tax office', 'hotel name', 'otel adi', 'email subject', 'mail subject', 'e posta konusu', 'eposta konusu', 'mail konusu', 'mobile app', 'app name', 'uygulama adi', 'product name', 'urun adi', 'file name', 'dosya adi', 'project name', 'proje adi', 'event name', 'etkinlik adi']],
+        // Kart sahibi, kart numarasından önce: "Kart sahibinin adı" numara değildir
+        ['fullName', ['card holder', 'cardholder', 'name on card', 'kart sahibi', 'kart sahibinin', 'kart uzerindeki']],
+        ['birthYear', ['birth year', 'year of birth', 'dogum yili', 'dogum yiliniz', 'ano de nacimiento', 'ano de nascimento', 'annee de naissance', 'geburtsjahr', 'год рождения', '出生年份', '生まれ年', 'سنة الميلاد', 'जन्म वर्ष', 'জন্ম সাল', 'tahun lahir', 'năm sinh']],
         ['iban', ['iban']],
         ['taxId', ['vergi', 'vkn', 'vergi no', 'vergi numarasi', 'vergi kimlik', 'tax id', 'tax no', 'tax number', 'tax code', 'vat number', 'ein', 'tin', 'itn', 'cnpj', 'inn', 'npwp', 'pan', 'ntn', 'rfc', 'steuer', 'steuernummer', 'steuer id', 'mst', 'nit', 'ИНН', 'инн', '税号', '税务登记号', '法人番号', '统一社会信用代码', '納税者番号', 'mã số thuế']],
-        ['idNumber', ['tc kimlik', 'tc kimlik no', 'tckn', 'tc no', 'kimlik', 'kimlik no', 'kimlik numarasi', 'identity number', 'id number', 'national id', 'identification number', 'ssn', 'social security', 'social security number', 'cpf', 'rg', 'curp', 'nik', 'aadhaar', 'aadhar', 'cnic', 'ktp', 'cccd', 'cmnd', 'nid', 'dni', 'personalausweis', 'ausweis', 'snils', 'nir', 'my number', 'マイナンバー', '個人番号', '身份证', '身份证号', 'رقم الهوية', 'আধার', 'número de identidad', 'numero de identidad', 'sécurité sociale', 'securite sociale', 'seguridad social']],
+        ['idNumber', ['tc kimlik', 'tc kimlik no', 'tckn', 'tc no', 'kimlik', 'kimlik no', 'kimlik numarasi', 'identity number', 'id number', 'id card', 'identity card', 'national id', 'identification number', 'ssn', 'social security', 'social security number', 'cpf', 'rg', 'curp', 'nik', 'aadhaar', 'aadhar', 'cnic', 'ktp', 'cccd', 'cmnd', 'nid', 'dni', 'personalausweis', 'ausweis', 'snils', 'nir', 'my number', 'マイナンバー', '個人番号', '身份证', '身份证号', 'رقم الهوية', 'আধার', 'número de identidad', 'numero de identidad', 'sécurité sociale', 'securite sociale', 'seguridad social']],
+        ['cardCvv', ['cvv', 'cvc', 'cvv2', 'cvc2', 'card security code', 'card verification', 'kart guvenlik kodu']],
+        ['cardExpiry', ['card expiry', 'card expiration', 'kart son kullanma', 'karti son kullanma', 'cc exp']],
+        ['cardNumber', ['card number', 'cardnumber', 'card no', 'cc number', 'ccnumber', 'kart numarasi', 'kart no', 'karti numarasi', 'karti no', 'kartennummer', 'numero de tarjeta', 'numero de carte', 'numero do cartao', 'номер карты', '卡号', 'カード番号', 'رقم البطاقة', 'कार्ड नंबर', 'কার্ড নম্বর', 'کارڈ نمبر', 'nomor kartu', 'số thẻ']],
+        ['otp', ['one time code', 'one time password', 'one time passcode', 'otp', 'verification code', 'dogrulama kodu', 'onay kodu', 'sms kodu', 'tek kullanimlik', 'codigo de verificacion', 'codigo de verificacao', 'code de verification', 'bestatigungscode', 'код подтверждения', '認証コード', 'رمز التحقق', 'kode verifikasi', 'mã xác minh']],
+        ['gender', ['gender', 'sex', 'cinsiyet', 'genero', 'sexo', 'sexe', 'geschlecht', 'пол', '性别', '性別', 'الجنس', 'लिंग', 'লিঙ্গ', 'جنس', 'jenis kelamin', 'giới tính']],
+        ['age', ['age', 'yas', 'yasi', 'yasiniz', 'edad', 'alter', 'idade', 'возраст', '年龄', '年齢', 'العمر', 'उम्र', 'বয়স', 'عمر', 'usia', 'umur', 'tuổi']],
         ['username', ['username', 'user name', 'kullanici adi', 'kullanici', 'benutzername', 'nombre de usuario', 'nome de usuario', 'nom d utilisateur', 'identifiant', 'имя пользователя', '用户名', 'ユーザー名', 'اسم المستخدم', 'nama pengguna', 'tên người dùng', 'उपयोगकर्ता नाम', 'ব্যবহারকারীর নাম', 'صارف نام']],
         ['email', ['email', 'e mail', 'eposta', 'e posta', 'mail', 'courriel', 'correo', 'correo electronico', 'email address', 'e mail address', 'correio eletronico', 'mail adresi', 'email adresi', 'alamat email', 'surel', 'электронная почта', 'почта', '邮箱', '邮件', '电子邮件', 'メール', 'メールアドレス', 'البريد الالكتروني', 'البريد', 'ईमेल', 'ইমেইল', 'ای میل', 'địa chỉ email', 'thư điện tử']],
         ['phoneCode', ['phone code', 'dial code', 'calling code', 'country code', 'ulke kodu', 'telefon kodu', 'vorwahl', 'kode negara', 'ma vung', 'mã vùng', 'codigo de pais', 'código de país', 'indicatif', 'codigo do pais', '国际区号', 'کد کشور']],
@@ -84,7 +95,9 @@ const FillHubDetect = (() => {
         'address-level1': 'state', 'address-level2': 'city', 'postal-code': 'zip',
         'country': 'country', 'country-name': 'country', 'organization': 'company',
         'organization-title': 'position', 'bday': 'date', 'new-password': 'password',
-        'current-password': 'password', 'url': 'url', 'username': 'username'
+        'current-password': 'password', 'url': 'url', 'username': 'username',
+        'cc-name': 'fullName', 'cc-number': 'cardNumber', 'cc-csc': 'cardCvv', 'cc-exp': 'cardExpiry',
+        'one-time-code': 'otp', 'sex': 'gender', 'bday-year': 'birthYear'
     };
 
     // input.type sinyalleri: metin tabanlı kurallardan önce gelir
@@ -95,13 +108,17 @@ const FillHubDetect = (() => {
 
     // Sayı alanına (type="number") yalnız rakamla yazılabilen türler: telefon, posta kodu ve kimlik numaraları
     // etiketten tanınır; diğer her şey sayı olarak kalır
-    const NUMERIC_TYPES = new Set(['phone', 'zip', 'idNumber', 'taxId', 'number']);
+    const NUMERIC_TYPES = new Set(['phone', 'zip', 'idNumber', 'taxId', 'number', 'cardNumber', 'cardCvv', 'otp', 'age', 'birthYear']);
+
+    // Tamamı "MM/YY" ya da "AA/YYYY" olan yer tutucu kart son kullanma tarihidir; "GG/AA/YYYY" eşleşmez
+    const CARD_EXPIRY_HINT = /^(mm|aa) (yy|yyyy)$/;
 
     // autocomplete jetonu, sonra metin kaynakları (öncelik sırasıyla)
     function classifyByText(sources, autocomplete) {
         const ac = String(autocomplete || '').trim().split(/\s+/).pop().toLowerCase();
         if (AUTOCOMPLETE_TYPES[ac]) return AUTOCOMPLETE_TYPES[ac];
         const tokenSets = (sources || []).map(tokenize).filter(t => t.length > 0);
+        if (tokenSets.some(t => CARD_EXPIRY_HINT.test(t.join(' ')))) return 'cardExpiry';
         for (const rule of RULES) {
             for (const phrase of rule.phrases) {
                 for (const tokens of tokenSets) {
@@ -125,6 +142,7 @@ const FillHubDetect = (() => {
     // Onay kutusu sınıfı: 'marketing' (bülten, tanıtım), 'consent' (şartlar, gizlilik, KVKK, açık rıza) ya da 'other'.
     // Pazarlama önce denetlenir: bir kutu hem gizlilik hem bülten diyorsa işaretlenmez.
     const MARKETING_WORDS = ['newsletter', 'bülten', 'kampanya', 'promosyon', 'pazarlama', 'reklam', 'marketing', 'promo',
+        'ticari elektronik', 'ticari ileti', 'sms', 'duyuru', 'offers', 'mailing list',
         'boletín', 'publicidad', 'promoción', 'lettre d\'information', 'prospection', 'werbung', 'boletim', 'рассылк',
         'реклам', '营销', '广告', 'マーケティング', 'ニュースレター', 'النشرة', 'تسويق', 'विपणन', 'প্রচার', 'মার্কেটিং',
         'خبرنامہ', 'مارکیٹنگ', 'pemasaran', 'buletin', 'tiếp thị', 'quảng cáo', 'bản tin'];

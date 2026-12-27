@@ -20,6 +20,16 @@ const FillHubBackup = (() => {
         return Object.keys(v).every((k) => PIN_KEYS.has(k) && typeof v[k] === 'string' && v[k].trim().length > 0 && v[k].length <= 200);
     }
 
+    // Sabit kimlikte doldurmanın ve ayar sayfasının okuduğu alanlar; eksikse sayfa açılırken hata verirdi
+    function isIdentity(v) {
+        if (!v || typeof v !== 'object' || Array.isArray(v) || !isPlainData(v)) return false;
+        const isObject = (x) => !!x && typeof x === 'object';
+        const isText = (x) => typeof x === 'string' && x.length > 0;
+        return [v.first, v.last].every((x) => isObject(x) && isText(x.n) && isText(x.l))
+            && isObject(v.city) && isText(v.city.name) && isObject(v.ids) && isObject(v.piiIds)
+            && [v.lang, v.country, v.birthDate, v.zip, v.phoneNsn, v.phonePii, v.emailLocal, v.piiEmailDomain].every(isText);
+    }
+
     function createBackup(state, now = new Date()) {
         return {
             format: FORMAT,
@@ -103,7 +113,7 @@ const FillHubBackup = (() => {
                 seen.add(p.id);
                 const item = { id: p.id, name: p.name.trim(), mode: p.mode };
                 if (p.mode === 'fixed') {
-                    if (!p.identity || typeof p.identity !== 'object' || Array.isArray(p.identity) || !isPlainData(p.identity)) return null;
+                    if (!isIdentity(p.identity)) return null;
                     item.identity = copyData(p.identity);
                 }
                 if (p.values !== undefined) {

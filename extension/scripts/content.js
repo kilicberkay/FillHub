@@ -144,7 +144,8 @@ function clampNumberValue(input, value) {
     const base = Number.isFinite(min) ? min : 0;
     num = base + Math.round((num - base) / step) * step;
     if (Number.isFinite(min)) num = Math.max(num, min);
-    if (Number.isFinite(max)) num = Math.min(num, max);
+    // Üst sınır aşılırsa sınırın altındaki son geçerli adıma inilir (min=0 max=10 step=4 → 8)
+    if (Number.isFinite(max) && num > max) num = base + Math.floor((max - base) / step) * step;
     return String(Math.round(num * 1e6) / 1e6);
 }
 
@@ -472,16 +473,28 @@ function collectFields(container, settings) {
     });
 }
 
-// Seçenek, kişinin ülke/il/telefon kodu ile eşleşiyor mu? (ISO kodu, İngilizce veya yerel ad)
-function selectOptionMatches(option, type, person) {
+// Kişinin ülkesi (ISO kodu, İngilizce ad, sayfa dilindeki ve kişinin dilindeki ad) ya da cinsiyeti için seçenek metinleri
+function selectNames(type, person) {
+    if (!person) return [];
+    const langs = [document.documentElement.lang, person.lang, 'en'];
+    const names = [];
+    if (type === 'country') {
+        names.push(person.country, FakeDataGenerator.getCountries().find(c => c.code === person.country)?.name);
+        for (const lang of langs) {
+            // Sayfanın lang niteliği geçersiz olabilir; o dil atlanır
+            try { names.push(new Intl.DisplayNames([lang], { type: 'region' }).of(person.country)); } catch (e) { }
+        }
+    }
+    if (type === 'gender') names.push(...langs.map(lang => FakeDataGenerator.genderWord(person, lang.split('-')[0])));
+    return names.filter(Boolean).map(s => s.toLowerCase());
+}
+
+// Seçenek, kişinin ülke/cinsiyet/il/telefon kodu ile eşleşiyor mu?
+function selectOptionMatches(option, type, person, names) {
     if (!person) return false;
     const text = (option.textContent || '').trim().toLowerCase();
     const value = (option.value || '').trim().toLowerCase();
-    if (type === 'country') {
-        const entry = FakeDataGenerator.getCountries().find(c => c.code === person.country);
-        const names = [person.country, entry && entry.name].filter(Boolean).map(s => s.toLowerCase());
-        return names.includes(value) || names.includes(text);
-    }
+    if (type === 'country' || type === 'gender') return names.includes(value) || names.includes(text);
     if (type === 'state') {
         const region = String(person.city.region).toLowerCase();
         return text === region || value === region;
@@ -499,7 +512,8 @@ function fillSelect(input, type, person) {
         const candidates = [...input.options].filter(o => !o.disabled && !o.hidden && o.value !== '');
         if (!candidates.length) return false;
         snapshotField(input);
-        const matched = ['country', 'state', 'phoneCode'].includes(type) ? candidates.filter(o => selectOptionMatches(o, type, person)) : [];
+        const names = selectNames(type, person);
+        const matched = ['country', 'gender', 'state', 'phoneCode'].includes(type) ? candidates.filter(o => selectOptionMatches(o, type, person, names)) : [];
         if (input.multiple) {
             const count = Math.min(candidates.length, Math.random() > 0.5 ? 2 : 1);
             const picks = [...candidates].sort(() => Math.random() - 0.5).slice(0, count);
@@ -677,6 +691,8 @@ async function fillPage(settings) {
 
 // Restores every field touched by the last fill; returns the number of restored fields
 function undoFill() {
+    // Geri alma olayları sayfayı yeniden çizebilir; gözlemci açık kalırsa alanlar tekrar dolar
+    if (dynamicObserver) dynamicObserver.disconnect();
     let restored = 0;
     fillSnapshot.forEach((snap, el) => {
         try {
@@ -808,12 +824,13 @@ function showToast(message, theme, action) {
     if (!toast) {
         toast = document.createElement('div');
         toast.id = 'fillhub-toast';
+        toast.setAttribute('role', 'status');
         Object.assign(toast.style, {
             position: 'fixed', right: '20px', bottom: '20px', zIndex: '2147483647',
             display: 'flex', alignItems: 'center', gap: '10px', maxWidth: '360px',
             padding: '14px 18px', borderRadius: '16px', boxSizing: 'border-box',
             fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif", fontSize: '13px', fontWeight: '500',
-            transition: 'transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s cubic-bezier(0.2, 0.7, 0.2, 1)',
+            transition: 'transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.4s',
             transform: 'translateY(100px)', opacity: '0'
         });
         toast.innerHTML = '<span aria-hidden="true" style="flex-shrink: 0; width: 8px; height: 8px; border-radius: 999px; background: #f74a87; box-shadow: 0 0 0 3px rgba(247, 74, 135, 0.22);"></span><span data-role="message" style="flex: 1; min-width: 0;"></span>';
@@ -842,12 +859,20 @@ function showToast(message, theme, action) {
     }
     toast.style.transform = 'translateY(0)';
     toast.style.opacity = '1';
+    toast.style.visibility = 'visible';
     // Yeni bildirim kendi süresini alır; önceki bildirimin zamanlayıcısı onu erken kapatmaz
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
+    // Düğmeli bildirim daha uzun kalır; fare ya da klavye odağı üzerindeyken kapanmaz
+    const hide = () => {
+        if (toast.matches(':hover, :focus-within')) {
+            toastTimer = setTimeout(hide, 1000);
+            return;
+        }
         toast.style.transform = 'translateY(100px)';
         toast.style.opacity = '0';
-    }, 3000);
+        toast.style.visibility = 'hidden';
+    };
+    toastTimer = setTimeout(hide, action ? 8000 : 3000);
 }
 
 // Captcha yalnızca gösterilir: içerik betiği captcha'ya tıklamaz, çözmez ve API'lerini çağırmaz.

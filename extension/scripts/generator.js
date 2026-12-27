@@ -13,7 +13,7 @@ const FakeDataGenerator = (() => {
         { code: "KY", name: "Cayman Islands" }, { code: "CF", name: "Central African Republic" }, { code: "TD", name: "Chad" }, { code: "CL", name: "Chile" },
         { code: "CN", name: "China" }, { code: "CX", name: "Christmas Island" }, { code: "CC", name: "Cocos [Keeling] Islands" }, { code: "CO", name: "Colombia" },
         { code: "KM", name: "Comoros" }, { code: "CG", name: "Congo - Brazzaville" }, { code: "CD", name: "Congo - Kinshasa" }, { code: "CK", name: "Cook Islands" },
-        { code: "CR", name: "Costa Rica" }, { code: "HR", name: "Croatia" }, { code: "CU", name: "Cuba" }, { code: "CY", name: "Cyprus" },
+        { code: "CR", name: "Costa Rica" }, { code: "HR", name: "Croatia" }, { code: "CU", name: "Cuba" }, { code: "CW", name: "Curaçao" }, { code: "CY", name: "Cyprus" },
         { code: "CZ", name: "Czech Republic" }, { code: "CI", name: "Côte d’Ivoire" }, { code: "DK", name: "Denmark" }, { code: "DJ", name: "Djibouti" },
         { code: "DM", name: "Dominica" }, { code: "DO", name: "Dominican Republic" }, { code: "EC", name: "Ecuador" }, { code: "EG", name: "Egypt" },
         { code: "SV", name: "El Salvador" }, { code: "GQ", name: "Equatorial Guinea" }, { code: "ER", name: "Eritrea" }, { code: "EE", name: "Estonia" },
@@ -28,7 +28,7 @@ const FakeDataGenerator = (() => {
         { code: "ID", name: "Indonesia" }, { code: "IR", name: "Iran" }, { code: "IQ", name: "Iraq" }, { code: "IE", name: "Ireland" },
         { code: "IM", name: "Isle of Man" }, { code: "IL", name: "Israel" }, { code: "IT", name: "Italy" }, { code: "JM", name: "Jamaica" },
         { code: "JP", name: "Japan" }, { code: "JE", name: "Jersey" }, { code: "JO", name: "Jordan" }, { code: "KZ", name: "Kazakhstan" },
-        { code: "KE", name: "Kenya" }, { code: "KI", name: "Kiribati" }, { code: "KW", name: "Kuwait" }, { code: "KG", name: "Kyrgyzstan" },
+        { code: "KE", name: "Kenya" }, { code: "KI", name: "Kiribati" }, { code: "XK", name: "Kosovo" }, { code: "KW", name: "Kuwait" }, { code: "KG", name: "Kyrgyzstan" },
         { code: "LA", name: "Laos" }, { code: "LV", name: "Latvia" }, { code: "LB", name: "Lebanon" }, { code: "LS", name: "Lesotho" },
         { code: "LR", name: "Liberia" }, { code: "LY", name: "Libya" }, { code: "LI", name: "Liechtenstein" }, { code: "LT", name: "Lithuania" },
         { code: "LU", name: "Luxembourg" }, { code: "MO", name: "Macau SAR China" }, { code: "MK", name: "Macedonia" }, { code: "MG", name: "Madagascar" },
@@ -51,12 +51,12 @@ const FakeDataGenerator = (() => {
         { code: "SN", name: "Senegal" }, { code: "RS", name: "Serbia" }, { code: "SC", name: "Seychelles" }, { code: "SL", name: "Sierra Leone" },
         { code: "SG", name: "Singapore" }, { code: "SK", name: "Slovakia" }, { code: "SI", name: "Slovenia" }, { code: "SB", name: "Solomon Islands" },
         { code: "SO", name: "Somalia" }, { code: "ZA", name: "South Africa" }, { code: "GS", name: "South Georgia and the South Sandwich Islands" }, { code: "KR", name: "South Korea" },
-        { code: "ES", name: "Spain" }, { code: "LK", name: "Sri Lanka" }, { code: "SD", name: "Sudan" }, { code: "SR", name: "Suriname" },
+        { code: "SS", name: "South Sudan" }, { code: "ES", name: "Spain" }, { code: "LK", name: "Sri Lanka" }, { code: "SD", name: "Sudan" }, { code: "SR", name: "Suriname" },
         { code: "SJ", name: "Svalbard and Jan Mayen" }, { code: "SZ", name: "Swaziland" }, { code: "SE", name: "Sweden" }, { code: "CH", name: "Switzerland" },
         { code: "SY", name: "Syria" }, { code: "TW", name: "Taiwan" }, { code: "TJ", name: "Tajikistan" }, { code: "TZ", name: "Tanzania" },
         { code: "TH", name: "Thailand" }, { code: "TL", name: "Timor-Leste" }, { code: "TG", name: "Togo" }, { code: "TK", name: "Tokelau" },
         { code: "TO", name: "Tonga" }, { code: "TT", name: "Trinidad and Tobago" }, { code: "TN", name: "Tunisia" }, { code: "TR", name: "Turkey" },
-        { code: "TM", name: "Turkmenistan" }, { code: "TC", name: "Turks and Calvert Islands" }, { code: "TV", name: "Tuvalu" }, { code: "UM", name: "U.S. Minor Outlying Islands" },
+        { code: "TM", name: "Turkmenistan" }, { code: "TC", name: "Turks and Caicos Islands" }, { code: "TV", name: "Tuvalu" }, { code: "UM", name: "U.S. Minor Outlying Islands" },
         { code: "VI", name: "U.S. Virgin Islands" }, { code: "UG", name: "Uganda" }, { code: "UA", name: "Ukraine" }, { code: "AE", name: "United Arab Emirates" },
         { code: "GB", name: "United Kingdom" }, { code: "US", name: "United States" }, { code: "UY", name: "Uruguay" }, { code: "UZ", name: "Uzbekistan" },
         { code: "VU", name: "Vanuatu" }, { code: "VA", name: "Vatican City" }, { code: "VE", name: "Venezuela" }, { code: "VN", name: "Vietnam" },
@@ -123,8 +123,9 @@ const FakeDataGenerator = (() => {
         const canon = canonicalLocale(input);
         const [lang, country] = canon.split('-');
         const pools = LANGS[lang] || LANGS.en;
-        const profile = PROFILES[country] || PROFILES[pools.defaultCountry] || PROFILES.US;
-        return { lang, country, pools, profile };
+        // Verisi olmayan ülke, dilinin varsayılan ülkesinden veri alır (dataCountry); ayar sayfası bunu gösterir
+        const dataCountry = [country, pools.defaultCountry, 'US'].find(c => PROFILES[c]);
+        return { lang, country, dataCountry, pools, profile: PROFILES[dataCountry] };
     }
 
     // Kişinin ülke profili (kişi kaydında profil referansı tutulmaz; ülke kodundan yeniden çözülür)
@@ -334,8 +335,7 @@ const FakeDataGenerator = (() => {
             companyLatin: companyLatin || companyPool[companyIdx],
             position: random(r.pools.positionTypes),
             emailLocal,
-            emailDomain: random(['example.com', 'test.com', 'mail.com', 'demo.org']),
-            piiEmailDomain: random(['example.com', 'example.org', 'test.example.com']),
+            piiEmailDomain: random(EMAIL_DOMAINS),
             username: `${slug(first.l)}${slug(last.l)}${randomInt(10, 999)}`
         };
         person.fullNative = joinName(r.pools, person, true);
@@ -512,7 +512,38 @@ const FakeDataGenerator = (() => {
         return { year, month, day: randomInt(1, maxDay) };
     }
 
-    const DOMAINS = ['example.com', 'test.com', 'mail.com', 'demo.org'];
+    // Yalnızca RFC 2606 ayrılmış alan adları: PII Safe kapalıyken de gerçek bir posta kutusuna gidilmez
+    const EMAIL_DOMAINS = ['example.com', 'example.org', 'test.example.com'];
+
+    // Yalnız bilinen test kartı (Stripe/Visa test numarası): gerçek bir karta ait olamaz, ödeme almaz.
+    // Dört haneli bölünmüş kart alanlarında da her parça aynıdır ("4242").
+    const TEST_CARD = '4242424242424242';
+
+    // Cinsiyet metni: [erkek, kadın]
+    const GENDER_WORDS = {
+        en: ['Male', 'Female'], tr: ['Erkek', 'Kadın'], es: ['Masculino', 'Femenino'], fr: ['Homme', 'Femme'],
+        de: ['Männlich', 'Weiblich'], pt: ['Masculino', 'Feminino'], ru: ['Мужской', 'Женский'], zh: ['男', '女'],
+        ja: ['男性', '女性'], ar: ['ذكر', 'أنثى'], hi: ['पुरुष', 'महिला'], bn: ['পুরুষ', 'মহিলা'], ur: ['مرد', 'عورت'],
+        id: ['Laki-laki', 'Perempuan'], vi: ['Nam', 'Nữ']
+    };
+    function genderWord(person, lang) {
+        return (GENDER_WORDS[lang] || GENDER_WORDS.en)[person.male ? 0 : 1];
+    }
+
+    // Kart son kullanma tarihi: iki yıl sonrası; alan dört haneli yıl istiyorsa AA/YYYY
+    function cardExpiry(context) {
+        const year = String(new Date().getFullYear() + 2);
+        const longYear = /(yyyy|aaaa|jjjj|гггг)/i.test(context.placeholder || '');
+        return `${pad2(randomInt(1, 12))}/${longYear ? year : year.slice(2)}`;
+    }
+
+    // Doğum gününe göre bugünkü yaş
+    function ageOf(birthDate) {
+        const [y, m, d] = birthDate.split('-').map(Number);
+        const now = new Date();
+        const hadBirthday = now.getMonth() + 1 > m || (now.getMonth() + 1 === m && now.getDate() >= d);
+        return now.getFullYear() - y - (hadBirthday ? 0 : 1);
+    }
 
     return {
         getLocales() { return Object.keys(LANGS); },
@@ -522,6 +553,7 @@ const FakeDataGenerator = (() => {
         localeForCountry(cc) { return canonicalLocale(`${languageOfCountry(String(cc).toUpperCase())}-${String(cc).toUpperCase()}`); },
         resolveLocale,
         profileOf,
+        genderWord,
         createPerson,
         createIdentity: (input) => createPerson(input, {}),
         activeIdentity,
@@ -530,7 +562,7 @@ const FakeDataGenerator = (() => {
         migrateProfiles,
         describePerson,
         getDataTypes() {
-            return ["firstName", "lastName", "middleName", "fullName", "username", "email", "phone", "phoneCode", "address", "city", "state", "country", "zip", "company", "website", "text", "date", "datetime", "select", "password", "number", "url", "meeting", "organizer", "location", "agenda", "position", "idNumber", "taxId", "iban"];
+            return ["firstName", "lastName", "middleName", "fullName", "username", "email", "phone", "phoneCode", "address", "city", "state", "country", "zip", "company", "website", "text", "date", "datetime", "select", "password", "number", "url", "meeting", "organizer", "location", "agenda", "position", "idNumber", "taxId", "iban", "cardNumber", "cardExpiry", "cardCvv", "otp", "gender", "age", "birthYear"];
         },
         generate(type, inputLocale = 'en', context = {}) {
             // CHAOS MODE / FUZZING LOGIC
@@ -567,6 +599,10 @@ const FakeDataGenerator = (() => {
             const pii = !!context.piiSafe;
             const pick = (list) => random(list);
 
+            // Kart alanlarında `pattern` izlenmez: rastgele rakam, test kartı olmayan bir numara üretebilir
+            if (type === 'cardNumber') return TEST_CARD;
+            if (type === 'cardExpiry') return cardExpiry(context);
+
             // Alanın HTML `pattern` kuralı desteklenen alt kümedeyse önce o karşılanır
             if (context.pattern) {
                 const patternValue = generateFromPattern(context.pattern);
@@ -581,8 +617,8 @@ const FakeDataGenerator = (() => {
                 case 'username': return person.username;
                 case 'email': {
                     // Aynı kişi aynı e-postayı verir (onay alanı eşleşir); akıllı bağlantı kapalıysa bağımsız
-                    if (context.smartEmail === false) return `${slug(person.first.l)}${randomInt(10, 999)}@${pick(DOMAINS)}`;
-                    return `${person.emailLocal}@${pii ? person.piiEmailDomain : person.emailDomain}`;
+                    if (context.smartEmail === false) return `${slug(person.first.l)}${randomInt(10, 999)}@${pick(EMAIL_DOMAINS)}`;
+                    return `${person.emailLocal}@${person.piiEmailDomain}`;
                 }
                 case 'phone': return phoneOutput(profile, pii ? person.phonePii : person.phoneNsn, context.placeholder);
                 case 'phoneCode': return `+${profile.phone.cc}`;
@@ -605,6 +641,11 @@ const FakeDataGenerator = (() => {
                 case 'idNumber': return pii ? person.piiIds.person : person.ids.person;
                 case 'taxId': return pii ? person.piiIds.tax : person.ids.tax;
                 case 'iban': return (pii ? person.piiIds.iban : person.ids.iban) || '';
+                case 'cardCvv': return '123';
+                case 'otp': return digitsOf(context.maxLength > 0 && context.maxLength <= 8 ? context.maxLength : 6);
+                case 'gender': return genderWord(person, native || r.pools.script === 'Latin' ? r.lang : 'en');
+                case 'age': return String(ageOf(person.birthDate));
+                case 'birthYear': return person.birthDate.slice(0, 4);
                 case 'url': {
                     // Yalnızca RFC 2606 ayrılmış alan adları: gerçek bir siteye yönlenmez
                     const domains = ['example.com', 'example.org', 'example.net'];

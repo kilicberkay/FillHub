@@ -21,6 +21,7 @@ const MARKETING = [
     'E-bülten almak istiyorum', 'Kampanya ve duyurulardan haberdar olmak istiyorum', 'I want to receive our newsletter',
     'Send me marketing emails', 'Yes, send me promotional offers', 'Ich möchte den Newsletter erhalten',
     'Quiero recibir el boletín', "Je souhaite recevoir la lettre d'information", 'Quero receber newsletter',
+    'Ticari elektronik ileti onayı', 'SMS ile bilgilendirme onayı', 'Subscribe to our mailing list', 'Send me offers',
     '我想接收营销邮件', 'ニュースレターを受け取る', 'Saya ingin menerima promosi',
 ];
 const OTHER = ['Ben robot değilim', "I'm not a robot", 'Remember me', 'Keep me signed in', 'Show password', 'Beni hatırla', 'Select all'];

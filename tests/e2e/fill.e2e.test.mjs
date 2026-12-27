@@ -405,7 +405,7 @@ describe('FillHub uçtan uca', { skip: SKIP, timeout: 300000 }, () => {
 
         it('kural düzenlenir, güncellenir ve iptal edilebilir', async () => {
             await setStorage(env, {
-                preferredLocale: 'tr-TR', piiSafe: true, onboardingComplete: true,
+                preferredLocale: 'tr-TR', uiLang: 'en', piiSafe: true, onboardingComplete: true,
                 customRules: [{ selector: '#ad', type: 'firstName' }],
             });
             const page = await PageSession.open(env.cdp, `chrome-extension://${env.extId}/options/options.html`);
@@ -1055,7 +1055,7 @@ describe('FillHub uçtan uca', { skip: SKIP, timeout: 300000 }, () => {
                 const created = (stored.profiles || []).find((p) => p.name === 'Test Müşteri');
                 assert.ok(created, 'profil kaydedilmeli');
                 assert.equal(created.mode, 'fixed');
-                assert.ok(created.identity && created.identity.first && created.identity.emailDomain, 'sabit kimlik kaydedilmeli');
+                assert.ok(created.identity && created.identity.first && created.identity.piiEmailDomain, 'sabit kimlik kaydedilmeli');
                 assert.equal(stored.activeProfileId, created.id, 'yeni profil aktif olmalı');
                 assert.deepEqual(page.errors, [], `sayfa hatası: ${page.errors.join(' | ')}`);
             } finally {
@@ -1143,6 +1143,39 @@ describe('FillHub uçtan uca', { skip: SKIP, timeout: 300000 }, () => {
                 await toggle(page, 'smartEmail');
                 await wait(200);
                 assert.equal((await stored()).preferredLocale, 'tr-TR');
+            } finally {
+                await page.close();
+            }
+        });
+
+        it('verisi olmayan ülkede not gösterilir, verisi olanda gizlenir', async () => {
+            await setStorage(env, { preferredLocale: 'en-GB', uiLang: 'en', onboardingComplete: true });
+            const page = await openSettings();
+            try {
+                await wait(200);
+                assert.match(await page.eval(`document.getElementById('countryNote').textContent`), /United States/);
+                await page.eval(`(() => { const s = document.getElementById('defaultLocale'); s.value = 'tr-TR'; s.dispatchEvent(new Event('change')); })()`);
+                assert.equal(await page.eval(`document.getElementById('countryNote').hidden`), true);
+            } finally {
+                await page.close();
+            }
+        });
+
+        it('diyalogda Tab odağı içeride kalır; karşılama penceresi odağı alır', async () => {
+            await setStorage(env, { preferredLocale: 'tr-TR', uiLang: 'en' });
+            const page = await openSettings();
+            const tab = (shiftKey) => page.eval(`document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: ${shiftKey}, bubbles: true, cancelable: true }))`);
+            const focused = () => page.eval('document.activeElement.id');
+            try {
+                await wait(200);
+                assert.equal(await focused(), 'closeOnboarding');
+                await page.eval(`document.getElementById('closeOnboarding').click(); document.querySelector('.nav-link[href="#profiles"]').click(); document.getElementById('newProfileBtn').click()`);
+                assert.equal(await focused(), 'profileName');
+                await tab(true);
+                assert.equal(await page.eval(`document.getElementById('profileDialog').contains(document.activeElement)`), true);
+                assert.notEqual(await focused(), 'profileName', 'ilk öğeden geri gidince son öğeye geçmeli');
+                await tab(false);
+                assert.equal(await focused(), 'profileName', 'son öğeden sonra başa dönmeli');
             } finally {
                 await page.close();
             }
@@ -1362,6 +1395,60 @@ describe('FillHub uçtan uca', { skip: SKIP, timeout: 300000 }, () => {
                 await send(env, form.tabId, { action: 'fill' });
                 const value = await form.page.eval(`document.getElementById('ceptel').value`);
                 assert.match(value, /^\d{10,}$/, `telefon numarası yazılmalı: "${value}"`);
+            } finally {
+                await closeForm(form);
+            }
+        });
+
+        it('ülke ve cinsiyet listesinde kişiye uyan seçenek seçilir (yerel adla da)', async () => {
+            await setStorage(env, { preferredLocale: 'tr-TR', piiSafe: true });
+            const form = await openForm(env);
+            try {
+                await form.page.eval(`document.getElementById('kayit').insertAdjacentHTML('beforeend',
+                    '<select id="ulke" name="ulke"><option value="1">Almanya</option><option value="2">Fransa</option><option value="3">İtalya</option><option value="90">Türkiye</option></select>')`);
+                for (let i = 0; i < 6; i++) {
+                    await send(env, form.tabId, { action: 'fill' });
+                    assert.equal(await form.page.eval(`document.getElementById('ulke').value`), '90');
+                }
+            } finally {
+                await closeForm(form);
+            }
+        });
+
+        it('sayı alanı üst sınırda da adım kuralına uyar', async () => {
+            await setStorage(env, { preferredLocale: 'tr-TR', piiSafe: true });
+            const form = await openForm(env);
+            try {
+                await form.page.eval(`document.getElementById('kayit').insertAdjacentHTML('beforeend', '<input id="adet" name="adet" type="number" min="0" max="10" step="4">')`);
+                for (let i = 0; i < 6; i++) {
+                    await send(env, form.tabId, { action: 'fill' });
+                    assert.equal(await form.page.eval(`document.getElementById('adet').validity.valid`), true);
+                }
+            } finally {
+                await closeForm(form);
+            }
+        });
+
+        it('geri aldıktan sonra yeniden çizilen alan tekrar dolmaz', async () => {
+            await setStorage(env, { preferredLocale: 'tr-TR', piiSafe: true });
+            const form = await openForm(env);
+            try {
+                await send(env, form.tabId, { action: 'fill' });
+                await send(env, form.tabId, { action: 'undo' });
+                await form.page.eval(`document.getElementById('ad').outerHTML = '<input id="ad" name="ad">'`);
+                await wait(400);
+                assert.equal(await form.page.eval(`document.getElementById('ad').value`), '');
+            } finally {
+                await closeForm(form);
+            }
+        });
+
+        it('bildirim ekran okuyucuya duyurulur ve Geri al düğmesi 3 saniyeden uzun kalır', async () => {
+            await setStorage(env, { preferredLocale: 'tr-TR', piiSafe: true });
+            const form = await openForm(env);
+            try {
+                await press(form, 'F', 4500);
+                assert.deepEqual(await form.page.eval(`(() => { const t = document.getElementById('fillhub-toast'); return [t.getAttribute('role'), t.style.visibility]; })()`), ['status', 'visible']);
             } finally {
                 await closeForm(form);
             }

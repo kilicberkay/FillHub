@@ -111,6 +111,8 @@ Ad, şehir, posta kodu, telefon, şirket ve kimlik numaraları seçilen ülke pr
 | Rusça | Rusya | Çince | Çin |
 | Japonca | Japonya | | |
 
+Diğer ülkeler de seçilebilir, ancak kendi verileri yoktur: dillerinin ülke profili kullanılır (ör. Birleşik Krallık için Amerika Birleşik Devletleri) ve ayar sayfası bunu belirtir.
+
 Rusça soyadları cinsiyete göre çekimlenir. Latin alfabesi dışındaki adlar, e-posta adreslerinde kullanılan Latin karşılıklarıyla birlikte gelir.
 
 ### Güvenli mod (PII Safe)
@@ -120,14 +122,14 @@ Güvenli mod **varsayılan olarak açıktır**. Kişisel tanımlayıcıları, te
 | Alan | Güvenli mod açık | Güvenli mod kapalı |
 |---|---|---|
 | Ad | Dil havuzlarından karışık adlar | Aynı havuzlar |
-| E-posta | `ayse.demir47@example.com` (yalnızca test alan adları) | Gerçekçi görünümlü bir adres, genel bir alan adında; örneğin `ayse.demir47@mail.com` |
+| E-posta | `ayse.demir47@example.com` (yalnızca test alan adları) | Aynı: yalnızca ayrılmış test alan adları |
 | Telefon | `5320000000` (operatör öneki ve sıfırlar) | `5320478545` (gerçekçi) |
 | TC Kimlik No | `11111111110` (sağlaması geçerli test numarası) | Rastgele, sağlaması geçerli bir numara |
 | Şirket ve web sitesi | `Test Şirketi 4821`, `https://www.example.org` | Ülkenin şirket listesinden adlar |
 
 ### Akıllı alan tanıma
 
-Her alan; `type`, `autocomplete` değeri ve metinlerinden sınıflandırılır: `name`, `id`, placeholder, `title`, `aria-label`, `aria-labelledby` ve bağlı `<label>`. Sayı alanları (`type="number"`) da telefon, posta kodu veya kimlik alanı olarak tanınabilir ve yalnızca rakam alır. Tanıma korpusu 15 dildeki 100'den fazla etiketi kapsar; bunların arasında `Soyadınız` (soyad) gibi, ad olarak okunmaması gereken zor etiketler de vardır. Açılır listeler, içerdikleri ülke, il ve telefon kodu seçenekleriyle eşleştirilir.
+Her alan; `type`, `autocomplete` değeri ve metinlerinden sınıflandırılır: `name`, `id`, placeholder, `title`, `aria-label`, `aria-labelledby` ve bağlı `<label>`. Sayı alanları (`type="number"`) da telefon, posta kodu veya kimlik alanı olarak tanınabilir ve yalnızca rakam alır. Tanıma korpusu 15 dildeki 100'den fazla etiketi kapsar; bunların arasında `Soyadınız` (soyad) gibi, ad olarak okunmaması gereken zor etiketler de vardır. Açılır listeler, içerdikleri ülke, il, telefon kodu ve cinsiyet seçenekleriyle eşleştirilir; ülke adları sayfanın dilinde de aranır. Kart alanlarına her zaman herkese açık test kartı `4242 4242 4242 4242` yazılır, rastgele numara yazılmaz.
 
 ### Kimlik profilleri
 
